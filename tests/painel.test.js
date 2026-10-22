@@ -104,3 +104,68 @@ test('nome do orientador vem do texto legível, nunca do id da conexão', () => 
   assert.equal(ctx.nomeOrientador([{ field: { id: 'professores_programa' }, report_value: 'Profa. Dra. Lívia Montenegro' }]), 'Profa. Dra. Lívia Montenegro');
   assert.equal(ctx.nomeOrientador([{ field: { id: 'professores_programa' }, report_value: '["12345"]' }]), '—');
 });
+
+// ---------------- v3: atraso em dois níveis, parecer pelo painel e auditoria
+
+test('atraso em dois níveis: "Atrasado" depois do prazo e "Muito atrasado" depois do limite crítico', () => {
+  const { ctx } = carregar();
+  const agora = new Date('2026-10-22T12:00:00Z');
+  const fase = { id: '100001', rotulo: 'Em pré-análise', limite: 5, critico: 15 };
+  const card = (dias) => ({ id: '1', title: 'x', createdAt: '2026-08-01T12:00:00Z', fields: [],
+    phases_history: [{ phase: { id: '100001' }, lastTimeIn: new Date(agora - dias * 86400000).toISOString() }] });
+  const c10 = ctx.paraCard(card(10), fase, agora), c16 = ctx.paraCard(card(16), fase, agora);
+  assert.equal(c10.atrasado, true); assert.equal(c10.critico, false);
+  assert.equal(c16.atrasado, true); assert.equal(c16.critico, true);
+});
+
+function comFormulario() {
+  const amb = carregar();
+  const campos = [
+    { id: 'decisao', rotulo: 'Aprovado para seguir?', tipo: 'escolha', opcoes: ['Sim', 'Não', 'Ajustar'], decisao: true, mostrarSe: '', exibir: true, obrigatorio: true },
+    { id: 'just', rotulo: 'Justificativa', tipo: 'texto', opcoes: [], decisao: false, mostrarSe: 'nao', exibir: true, obrigatorio: false },
+    { id: 'ajuste', rotulo: 'O que ajustar', tipo: 'texto', opcoes: [], decisao: false, mostrarSe: 'ajustar', exibir: true, obrigatorio: false },
+    { id: 'coment', rotulo: 'Comentário', tipo: 'texto', opcoes: [], decisao: false, mostrarSe: '', exibir: true, obrigatorio: false },
+  ];
+  amb.cache.set('painel_form_parecer_v2', JSON.stringify(campos));
+  return amb;
+}
+
+test('parecer: só aceita as opções do formulário', () => {
+  const { ctx } = comFormulario();
+  assert.throws(() => ctx.validarRespostas_({ decisao: 'Talvez' }), /Escolha uma das opções/);
+});
+
+test('parecer "Não" exige justificativa com pelo menos 10 caracteres', () => {
+  const { ctx } = comFormulario();
+  assert.throws(() => ctx.validarRespostas_({ decisao: 'Não', just: 'curto' }), /mínimo 10/);
+  const r = ctx.validarRespostas_({ decisao: 'Não', just: 'Não tem relação com a dissertação.', ajuste: 'ignorado' });
+  assert.equal(JSON.stringify(r.gravar.map(g => g.id)), JSON.stringify(['just', 'decisao'])); // campo de "Ajustar" não vai junto
+});
+
+test('parecer: a decisão é gravada por último, depois dos textos', () => {
+  const { ctx } = comFormulario();
+  const r = ctx.validarRespostas_({ decisao: 'Ajustar', ajuste: 'Enviar o termo de cessão assinado.', coment: 'ok' });
+  assert.equal(r.gravar[r.gravar.length - 1].id, 'decisao');
+  assert.equal(r.decisao, 'Ajustar');
+});
+
+test('log: texto digitado nunca vira fórmula na planilha', () => {
+  const { ctx } = carregar();
+  assert.equal(ctx.celula_('=IMPORTXML("x")'), "'=IMPORTXML(\"x\")");
+  assert.equal(ctx.celula_('+5'), "'+5");
+  assert.equal(ctx.celula_('Sim'), 'Sim');
+});
+
+test('auditoria: IP e aparelho fora do formato são descartados', () => {
+  const { ctx } = carregar();
+  const c = ctx.limparCtx_({ ip: '<script>', aparelho: 'abc', nav: 'Chrome\n130' });
+  assert.equal(c.ip, ''); assert.equal(c.aparelho, ''); assert.equal(c.nav, 'Chrome 130');
+  assert.equal(ctx.limparCtx_({ ip: '200.10.1.2' }).ip, '200.10.1.2');
+});
+
+test('aba de log só para administradores', () => {
+  const { ctx } = comUsuario('Segredo123', false);
+  const r = ctx.entrar('coordenacao', 'Segredo123', {});
+  assert.equal(r.admin, false);
+  assert.throws(() => ctx.obterLog(r.token, {}), /restrito ao administrador/);
+});

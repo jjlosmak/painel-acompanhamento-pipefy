@@ -8,60 +8,100 @@
 <style>
   :root{
     --bg:#f4f6fa; --card:#fff; --ink:#1c2433; --muted:#667085; --line:#e3e8f0;
-    --brand:#1f3a5f; --brand-ink:#fff; --warn:#b42318; --warn-bg:#fef3f2; --ok:#1b5e20;
+    --brand:#1f3a5f; --brand-ink:#fff; --warn:#b42318; --warn-bg:#fef3f2; --ok:#1b5e20; --ok-bg:#ecf8ee;
     --chip:#eef2f8;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       --bg:#0f1520; --card:#18212f; --ink:#e8edf5; --muted:#98a2b3; --line:#2a3547;
-      --brand:#7aa7e0; --brand-ink:#0f1520; --warn:#ff8a80; --warn-bg:#3a1c1c; --ok:#81c784; --chip:#223046;
+      --brand:#7aa7e0; --brand-ink:#0f1520; --warn:#ff8a80; --warn-bg:#3a1c1c; --ok:#81c784; --ok-bg:#16301c; --chip:#223046;
     }
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
   header{background:var(--brand);color:var(--brand-ink);padding:18px 16px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 16px}
   header .wrap{padding:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   h1{margin:0;font-size:20px;font-weight:650}
   header small{opacity:.85;display:block;margin-top:2px}
-  .upd{display:flex;align-items:center;gap:10px;font-size:13px}
+  .upd{display:flex;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap}
   .upd button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
   .upd button:disabled{opacity:.5;cursor:default}
-  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
-  .tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;display:flex;gap:8px;align-items:center}
-  .tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-  .tab .n{background:var(--chip);color:var(--ink);border-radius:999px;padding:0 8px;font-size:12.5px;font-weight:600}
-  .tab[aria-selected="true"] .n{background:rgba(255,255,255,.25);color:inherit}
-  .tab .late{background:var(--warn);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;font-weight:600}
+  /* v3.4: etapas sempre visíveis (menu lateral no computador; blocos no celular) */
+  .shell{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px}
+  @media (min-width:1100px){.shell{grid-template-columns:236px minmax(0,1fr)}}
+  .etapas{margin-top:16px}
+  .eg+.eg{margin-top:14px}
+  .egt{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 10px}
+  .egl{display:flex;flex-direction:column;gap:3px}
+  .etapa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:14.5px;cursor:pointer;transition:background .12s}
+  .etapa:hover{background:var(--chip)}
+  .etapa.on{background:var(--brand);color:var(--brand-ink)}
+  .etapa .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--muted)}
+  .etapa.g-sua .dot{background:var(--am-line)} .etapa.g-and .dot{background:var(--brand)}
+  .etapa.on .dot{background:currentColor}
+  .etapa.g-sua{font-weight:650}
+  .en{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .en small{font-size:11.5px;font-weight:650;color:var(--am-ink);margin-top:2px}
+  .en small.cr{color:var(--warn)}
+  .etapa.on .en small{color:inherit;opacity:.92}
+  .ec{flex:none;min-width:28px;text-align:center;background:var(--chip);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:650}
+  .etapa.on .ec{background:rgba(255,255,255,.25);color:inherit}
+  @media (min-width:1100px){.etapas{position:sticky;top:16px;align-self:start;max-height:calc((100vh - 32px) / var(--z,1));overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px}}
+  @media (max-width:1099px){
+    .etapas{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+    .eg,.egl{display:contents}
+    .egt{display:none}
+    .etapa{background:var(--card);border-color:var(--line);min-height:54px;padding:9px 11px}
+    .etapa.on{border-color:var(--brand)}
+  }
+  .resumo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--am-line);border-radius:12px;font-size:14.5px}
+  .resumo .rt{flex:1;min-width:200px}
+  .velho{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--am-bg);color:var(--am-ink);border:1px solid var(--am-line);font-size:13.5px}
+  .resumo[hidden],.velho[hidden]{display:none}
+  .tl{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .tl summary{cursor:pointer;font-weight:650;font-size:14px}
+  .tl ol{list-style:none;margin:12px 0 2px;padding:0 0 0 6px}
+  .tl li{position:relative;padding:0 0 12px 20px;border-left:2px solid var(--line)}
+  .tl li:last-child{border-left-color:transparent;padding-bottom:0}
+  .tl li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .tl li.at::before{background:var(--brand);box-shadow:0 0 0 3px var(--chip)}
+  .tl li b{display:block;font-size:14px}
+  .tl li span{font-size:13px;color:var(--muted)}
+  .tl li.at span{color:var(--ink)}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
   .tools input{flex:1 1 240px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
   .tools .hint{color:var(--muted);font-size:13px}
   main{padding-bottom:48px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
   .card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .card.late{border-left-color:var(--warn)}
+  .card.late{border-left-color:var(--am-line)}
+  .card.crit{border-left-color:var(--warn)}
   .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
   .chip{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+  .idc{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
   .badge{background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650}
+  .badge.am{background:var(--am-bg);color:var(--am-ink)}
   .prod{font-weight:650;font-size:15.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px}
-  dt{color:var(--muted)} dd{margin:0}
+  dt{color:var(--muted)} dd{margin:0;word-break:break-word}
   .days{font-size:13.5px}
   .days b{font-size:17px}
-  .card.late .days b{color:var(--warn)}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .card.late .days b{color:var(--am-ink)}
+  .card.crit .days b{color:var(--warn)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;align-items:center}
   .btn{display:inline-block;text-decoration:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13.5px;background:var(--card)}
   .btn:hover{border-color:var(--brand)}
   .btn.ok{color:var(--ok);border-color:var(--ok)}
   .empty,.err,.load{text-align:center;color:var(--muted);padding:48px 12px}
   .err{color:var(--warn)}
-  .card{cursor:pointer;transition:box-shadow .15s}
-  .card:hover,.card:focus-visible{box-shadow:0 4px 14px rgba(0,0,0,.12);outline:none}
+  .card[data-id]{cursor:pointer;transition:box-shadow .15s}
+  .card[data-id]:hover,.card[data-id]:focus-visible{box-shadow:0 4px 14px rgba(0,0,0,.12);outline:none}
   .more{font-size:13px;color:var(--brand);font-weight:600}
   .ov{position:fixed;inset:0;background:rgba(10,15,25,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
   .ov.on{display:flex}
-  .dlg{background:var(--card);color:var(--ink);border-radius:16px;width:min(780px,100%);max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .dlg{background:var(--card);color:var(--ink);border-radius:16px;width:min(780px,100%);max-height:calc((100vh - 24px) / var(--z,1));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
   .dh h2{margin:0;font-size:17px;line-height:1.3}
   .dh p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
@@ -72,14 +112,15 @@
   .f div{white-space:pre-wrap;word-break:break-word}
   .f a{color:var(--brand)}
   .df{padding:14px 18px;border-top:1px solid var(--line);background:var(--card)}
-  .go{display:block;width:100%;text-align:center;text-decoration:none;background:#1b7f3b;color:#fff;font-weight:700;font-size:17px;padding:15px 12px;border-radius:12px;border:0}
-  .go[aria-disabled="true"]{background:var(--chip);color:var(--muted);pointer-events:none}
+  .go{display:block;width:100%;text-align:center;text-decoration:none;background:#1b7f3b;color:#fff;font:inherit;font-weight:700;font-size:17px;padding:15px 12px;border-radius:12px;border:0;cursor:pointer}
+  .go:disabled,.go[aria-disabled="true"]{background:var(--chip);color:var(--muted);pointer-events:none}
   .df small{display:block;margin-top:8px;color:var(--muted);text-align:center;font-size:12.5px}
   .lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
   .lgc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;width:min(380px,100%);box-shadow:0 10px 40px rgba(0,0,0,.12)}
   .lgc h1{font-size:19px;margin:0 0 4px;color:var(--ink)} .lgc p{margin:0 0 18px;color:var(--muted);font-size:13.5px}
   label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px;font-weight:600}
   .in{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit}
+  textarea.in{min-height:110px;resize:vertical}
   .pri{margin-top:18px;width:100%;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
   .pri:disabled{opacity:.6;cursor:default}
   .msg{margin-top:12px;font-size:13.5px;color:var(--warn);min-height:1.2em} .msg.okm{color:var(--ok)}
@@ -87,6 +128,7 @@
   .who button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
   .spin{display:inline-block;width:15px;height:15px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gira .7s linear infinite;vertical-align:-3px;margin-right:9px}
   @keyframes gira{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.spin{animation-duration:2.5s}}
   .load .spin{width:20px;height:20px;margin:0 10px 0 0;vertical-align:-5px}
   .sec{display:block;width:100%;margin-top:10px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
   .sec:hover{background:var(--chip)}
@@ -101,7 +143,116 @@
   .ajbox div{white-space:pre-wrap;word-break:break-word;font-size:15px;color:var(--ink)}
   .ajbox .t{font-weight:700;font-size:14px;margin-bottom:8px;color:var(--am-ink)}
   .ajbox .it+.it{margin-top:10px}
+  /* parecer (v3.0) */
+  .pz{border:2px solid var(--brand);border-radius:14px;padding:16px;margin-top:6px;scroll-margin-top:12px}
+  .pz h3{margin:0 0 2px;font-size:17px}
+  .pz .sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .pz fieldset{border:0;margin:0;padding:0}
+  .pz legend{font-weight:650;font-size:14.5px;padding:0;margin-bottom:4px}
+  .help{margin:0 0 8px;color:var(--muted);font-size:13px;white-space:pre-wrap}
+  .opts{display:grid;gap:8px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;margin:0;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card);color:var(--ink);font-weight:550;font-size:15px}
+  label.opt input{margin:2px 0 0;width:19px;height:19px;flex:none;accent-color:var(--brand)}
+  label.opt:has(input:checked){border-color:var(--brand);background:var(--chip)}
+  label.opt.o-sim:has(input:checked){border-color:#1b7f3b;background:var(--ok-bg)}
+  label.opt.o-nao:has(input:checked){border-color:var(--warn);background:var(--warn-bg)}
+  label.opt.o-ajustar:has(input:checked){border-color:var(--am-line);background:var(--am-bg)}
+  .pc{margin-top:14px}
+  .pc[hidden]{display:none}
+  .teste{background:var(--am-bg);color:var(--am-ink);border:1px dashed var(--am-line);border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+  .conf{background:var(--chip);border-radius:12px;padding:14px;margin-top:12px}
+  .conf p{margin:0 0 4px}
+  .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .row2>*{flex:1 1 180px;margin:0}
+  .okbox{background:var(--ok-bg);border:1px solid var(--ok);border-left-width:6px;border-radius:12px;padding:14px;color:var(--ink)}
+  .okbox b{color:var(--ok)}
+  .dec{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650;background:var(--chip);color:var(--ink)}
+  .dec.d-sim{background:var(--ok-bg);color:var(--ok)}
+  .dec.d-nao{background:var(--warn-bg);color:var(--warn)}
+  .dec.d-ajustar{background:var(--am-bg);color:var(--am-ink)}
+  .lgi{border-left-color:var(--muted)}
+  .lgi.erro{border-left-color:var(--warn)}
+  .lgtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--muted);font-size:13px}
+  .lgtop a{color:var(--brand)}
   footer{color:var(--muted);font-size:12.5px;padding:0 16px 32px;text-align:center}
+  /* v3.3: barra de exibição, filtros, lista, calendário e "voltou do ajuste" */
+  :root{--cal1:#e3ebf6;--cal2:#b9cbe6;--cal3:#1f3a5f;--cal3-ink:#fff}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cal1:#21324a;--cal2:#2f4f7a;--cal3:#7aa7e0;--cal3-ink:#0f1520}}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);flex:none}
+  .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:9px 13px;cursor:pointer;display:flex;gap:6px;align-items:center}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+  .tbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center}
+  .tbtn[aria-pressed="true"]{border-color:var(--brand);background:var(--chip)}
+  .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .filtros[hidden],.seg[hidden],.tbtn[hidden]{display:none}
+  label.fl{margin:0;display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .fl select{appearance:none;-webkit-appearance:none;width:100%;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 32px 9px 11px;font:inherit;font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;cursor:pointer;
+    background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23889' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+  .fl select.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+  .ativos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;min-height:28px}
+  .hint{color:var(--muted);font-size:13px}
+  .ativos .hint{margin-left:auto}
+  .fchip{border:1px solid var(--brand);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fchip span{margin-left:4px;font-weight:700;color:var(--muted)}
+  .lnk{border:0;background:none;color:var(--brand);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;text-decoration:underline;padding:4px}
+  .corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  @media (min-width:980px){.corpo.comcal{grid-template-columns:minmax(0,1fr) 290px}.cal{position:sticky;top:64px}}
+  @media (max-width:979px){.cal{order:-1}}
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+  .cal[hidden]{display:none}
+  .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .ch b{text-transform:capitalize;font-size:15px}
+  .nav{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:17px;line-height:1}
+  .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .wd{text-align:center;font-size:11px;color:var(--muted);font-weight:650;padding:2px 0 4px}
+  .dia{aspect-ratio:1;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;cursor:default}
+  .dia i{font-style:normal;font-size:10px;font-weight:700;line-height:1}
+  .dia.n1,.dia.n2,.dia.n3{cursor:pointer;color:var(--ink)}
+  .dia.n1{background:var(--cal1)} .dia.n2{background:var(--cal2)} .dia.n3{background:var(--cal3);color:var(--cal3-ink)}
+  .dia.hoje{box-shadow:inset 0 0 0 1.5px var(--muted)}
+  .dia.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--warn);font-weight:700}
+  .cl{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+  .lista{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .row{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:10px;padding:10px 14px;display:grid;
+    grid-template-columns:minmax(0,1fr) auto 100px 104px 96px;grid-template-areas:"main tags env dias id";gap:6px 16px;align-items:center;cursor:pointer;transition:box-shadow .15s}
+  .row.late{border-left-color:var(--am-line)}
+  .row.crit{border-left-color:var(--warn)}
+  .row:hover,.row:focus-visible{box-shadow:0 3px 12px rgba(0,0,0,.1);outline:none}
+  .r-main{grid-area:main;min-width:0} .r-tags{grid-area:tags} .r-env{grid-area:env} .r-dias{grid-area:dias} .r-id{grid-area:id}
+  .r-prod{margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-sub{margin:2px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .r-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .r-col{font-size:13.5px;display:flex;flex-direction:column;line-height:1.3}
+  .r-col span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:650}
+  .row.late .r-dias b{color:var(--am-ink)}
+  .row.crit .r-dias b{color:var(--warn)}
+  .r-id{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:720px){
+    .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main main" "env dias" "tags id";padding:11px 12px}
+    .r-tags{justify-content:flex-start}
+  }
+  .tagrv{background:var(--am-bg);color:var(--am-ink);border:1px solid var(--am-line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:650;white-space:nowrap}
+  .rv{background:var(--am-bg);border-left:4px solid var(--am-line);border-radius:8px;padding:9px 11px;font-size:13px;color:var(--ink)}
+  .rv b{display:block;color:var(--am-ink);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+  .rv p{margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+  .rv em{font-style:normal;color:var(--am-ink);font-weight:650}
+  .rvbox a{color:var(--brand);word-break:break-all}
+  .lgc .aviso{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+  /* v3.5: boas-vindas, tamanho da letra e rascunho do parecer */
+  .fs{display:inline-flex;gap:4px}
+  .upd .fs button{min-width:38px;font-weight:700;padding:6px 8px}
+  .tour .db{padding:24px 24px 8px}
+  .tour h2{margin:0 0 4px;font-size:21px}
+  .tsub{margin:0 0 20px;color:var(--muted)}
+  .passos{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .passos li{display:flex;gap:14px;align-items:flex-start}
+  .pn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .passos li>div>b{font-size:16px}
+  .passos p{margin:3px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+  .passos p b{color:var(--ink)}
+  .dica{margin:20px 0 6px;padding:11px 13px;background:var(--chip);border-radius:10px;font-size:14px}
+  .rasc{background:var(--chip);border-radius:8px;padding:8px 11px;font-size:13.5px;margin:4px 0 4px}
 </style>
 </head>
 <body>
@@ -110,18 +261,40 @@
   <label for="lu">Login</label><input class="in" id="lu" name="username" autocomplete="username" autocapitalize="none" required>
   <label for="ls">Senha</label><input class="in" id="ls" name="password" type="password" autocomplete="current-password" required>
   <button class="pri" id="lb" type="submit">Entrar</button><div class="msg" id="lm" role="alert"></div>
+  <p class="aviso">Por segurança, os acessos e pareceres ficam registrados com o seu login, o aparelho, o navegador e o IP. Não compartilhe sua senha.</p>
 </form></div>
 <div id="app" style="display:none">
 <header><div class="wrap">
-  <div><h1>Acompanhamento de produtos — Mestrado</h1><small>Somente consulta · nada aqui altera o Pipefy</small></div>
+  <div><h1>Acompanhamento de produtos — Mestrado</h1><small>Consulta e parecer da pré-análise · cada parecer fica registrado com o seu login</small></div>
   <div class="upd"><span id="upd">Carregando…</span><button id="refresh" type="button">Atualizar</button>
+    <span class="fs" role="group" aria-label="Tamanho da letra"><button id="fmenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A−</button><button id="fmais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button></span>
+    <button id="bajuda" type="button" title="Como usar o painel">? Ajuda</button>
     <span class="who"><span id="quem"></span><button id="bsenha" type="button">Trocar senha</button><button id="bsair" type="button">Sair</button></span></div>
 </div></header>
-<nav><div class="wrap" id="tabs" role="tablist"></div></nav>
-<main class="wrap">
-  <div class="tools"><input id="q" type="search" placeholder="Buscar por produto, aluno(a) ou orientador…" aria-label="Buscar"><span class="hint" id="hint"></span></div>
-  <div id="content"><div class="load"><span class="spin"></span>Carregando os produtos…</div></div>
+<div class="shell wrap">
+<nav class="etapas" id="tabs" aria-label="Etapas do processo"></nav>
+<main class="principal">
+  <div class="velho" id="velho" role="status" hidden></div>
+  <div class="resumo" id="resumo" hidden></div>
+  <div class="tools"><input id="q" type="search" placeholder="Buscar: produto, aluno, orientador ou ID…" aria-label="Buscar">
+    <div class="seg" id="seg" role="group" aria-label="Modo de exibição"><button type="button" data-v="grade" aria-pressed="true">▦ Grade</button><button type="button" data-v="lista" aria-pressed="false">☰ Lista</button></div>
+    <button type="button" class="tbtn" id="bcal" aria-pressed="false" aria-controls="cal">📅 Calendário</button></div>
+  <div class="filtros" id="filtros">
+    <label class="fl">Orientador(a)<select id="fOri"><option value="">Todos</option></select></label>
+    <label class="fl">Aluno(a)<select id="fAlu"><option value="">Todos</option></select></label>
+    <label class="fl">Ordenar por<select id="ord">
+      <option value="parado">Mais tempo parado primeiro</option>
+      <option value="recente">Menos tempo parado primeiro</option>
+      <option value="envioNovo">Enviados mais recentes primeiro</option>
+      <option value="envioAntigo">Enviados mais antigos primeiro</option></select></label>
+  </div>
+  <div class="ativos" id="ativos"><span class="hint" id="hint" aria-live="polite"></span></div>
+  <div class="corpo" id="corpo">
+    <div id="content"><div class="load"><span class="spin"></span>Carregando os produtos…</div></div>
+    <aside class="cal" id="cal" aria-label="Calendário de envios" hidden></aside>
+  </div>
 </main>
+</div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
   <div class="dlg">
     <div class="dh"><div><h2 id="dt"></h2><p id="ds"></p></div><button class="x" id="dx" type="button" aria-label="Fechar">×</button></div>
@@ -145,113 +318,225 @@
   </form>
 </div>
 
+<div class="ov" id="ovt" role="dialog" aria-modal="true" aria-labelledby="tt">
+  <div class="dlg tour" style="width:min(540px,100%)">
+    <div class="db">
+      <h2 id="tt">Bem-vindo(a) ao painel 👋</h2>
+      <p class="tsub">Em 3 passos você acompanha os produtos e dá o seu parecer.</p>
+      <ol class="passos">
+        <li><span class="pn" aria-hidden="true">1</span><div><b>Escolha a etapa</b><p>As etapas ficam à esquerda (no celular, no alto da tela). A sua é a <b>Pré-análise (Coordenação)</b>, sempre em destaque.</p></div></li>
+        <li><span class="pn" aria-hidden="true">2</span><div><b>Clique no produto</b><p>Cada cartão é um produto. Clique nele para ver tudo o que o aluno enviou.</p></div></li>
+        <li><span class="pn" aria-hidden="true">3</span><div><b>Dê o seu parecer</b><p>No fim da janela, use o <b>botão verde</b>. Escolha <b>Sim</b>, <b>Não</b> ou <b>Ajustar</b>, confira e confirme. O parecer fica registrado com o seu login.</p></div></li>
+      </ol>
+      <p class="dica">💡 Achou a letra pequena? Use <b>A+</b> no alto da tela. Se fechar a janela no meio de um parecer, o que você escreveu fica guardado. Para rever estas dicas, clique em <b>? Ajuda</b>.</p>
+    </div>
+    <div class="df"><button class="go" id="tok" type="button">Entendi, vamos começar</button></div>
+  </div>
+</div>
+
 <!-- ================================================================
      MODO DEMONSTRAÇÃO (só quando aberto fora do Apps Script)
      No Apps Script, google.script.run existe e este bloco não faz nada.
      Aberto direto no navegador (GitHub Pages), ele simula o servidor
-     com dados FICTÍCIOS para mostrar o painel funcionando.
+     com dados FICTÍCIOS, incluindo o parecer e o log. Nada é salvo.
      ================================================================ -->
 <script>
 (function () {
   if (window.google && google.script && google.script.run) return;
   window.MODO_DEMO = true;
 
-  // gerador pseudoaleatório com semente: os dados saem sempre iguais
+  // na demonstração, não consulta o IP de ninguém
+  var fetchOriginal = window.fetch;
+  window.fetch = function (url) {
+    if (String(url).indexOf("ipify") > -1) return Promise.resolve({ json: function () { return { ip: "" }; } });
+    return fetchOriginal.apply(this, arguments);
+  };
+
   var semente = 20261022;
   function rnd() { semente = (semente * 1103515245 + 12345) % 2147483648; return semente / 2147483648; }
   function pega(l) { return l[Math.floor(rnd() * l.length)]; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var hoje = new Date();
+  function diasAtras(n) { var d = new Date(hoje); d.setDate(d.getDate() - n); return d; }
+  function br(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
 
   var nomes = ["Ana", "Beatriz", "Caio", "Daniela", "Eduardo", "Fernanda", "Gustavo", "Helena", "Igor", "Juliana", "Larissa", "Marcelo", "Natália", "Otávio", "Patrícia", "Rafael", "Sabrina", "Tiago", "Vanessa", "Yuri"];
-  var sobrenomes = ["Albuquerque", "Barreto", "Cavalcante", "Diógenes", "Esmeraldo", "Feitosa", "Holanda", "Jereissati", "Leitão", "Magalhães", "Nogueira", "Pinheiro", "Queiroz", "Rolim", "Sampaio", "Teles", "Vasconcelos"];
+  var sobrenomes = ["Albuquerque", "Barreto", "Cavalcante", "Diógenes", "Esmeraldo", "Feitosa", "Holanda", "Leitão", "Magalhães", "Nogueira", "Pinheiro", "Queiroz", "Rolim", "Sampaio", "Teles", "Vasconcelos"];
   var orientadores = ["Profa. Dra. Lívia Montenegro", "Prof. Dr. Ícaro Bastos", "Profa. Dra. Renata Arraes", "Prof. Dr. Sérgio Linhares", "Profa. Dra. Talita Moraes"];
-  var temas = ["Guia de simulação clínica para", "Cartilha de", "Jogo educativo sobre", "Protocolo de avaliação de", "Curso on-line de", "Aplicativo de apoio ao ensino de", "Roteiro de OSCE em", "Material instrucional sobre"];
+  var temas = ["Guia de simulação clínica sobre", "Cartilha de", "Jogo educativo sobre", "Protocolo de avaliação de", "Curso on-line de", "Aplicativo de apoio ao ensino de", "Roteiro de OSCE em", "Material instrucional sobre"];
   var assuntos = ["primeiros socorros na atenção básica", "comunicação de más notícias", "semiologia do aparelho respiratório", "segurança do paciente na enfermagem", "feedback na preceptoria médica", "ética na pesquisa com seres humanos", "farmacologia para residentes", "cuidados paliativos na graduação", "avaliação de competências clínicas", "educação interprofissional em saúde"];
   var tipos = ["Textos", "Software / aplicativo", "Jogo", "Curso", "Vídeo", "Protocolo"];
-  var pedidosAjuste = [
+  var pedidos = [
     "Incluir a ficha de autoria completa e revisar as referências conforme a ABNT.",
     "O resumo precisa deixar claro o público-alvo e como o produto se relaciona com a dissertação.",
     "Enviar o arquivo em PDF (o enviado está em formato editável) e anexar o termo de cessão.",
     "Corrigir o título: está diferente do que consta na ata de qualificação."
   ];
-
-  var abasDef = [
-    { id: "preanalise", nome: "Pré-análise (NIT)", rotulo: "Em pré-análise", n: 6, limite: 5, max: 9 },
-    { id: "orientador", nome: "Com o orientador", rotulo: "Avaliação do orientador", n: 9, limite: 7, max: 11 },
-    { id: "ajuste", nome: "Aguardando ajuste do aluno", rotulo: "Aguardando ajuste", n: 4, limite: 0, max: 12 },
-    { id: "cadastro", nome: "Em cadastro no EduCAPES", rotulo: "Em cadastro", n: 5, limite: 0, max: 6 },
-    { id: "aprovados", nome: "Aprovados", rotulo: "Aprovado", n: 25, limite: 0, max: 40 },
-    { id: "rejeitados", nome: "Rejeitados", rotulo: "Rejeitado", n: 3, limite: 0, max: 30 },
-    { id: "arquivados", nome: "Arquivados", rotulo: "Arquivado", n: 3, limite: 0, max: 30 },
-    { id: "atencao", nome: "Precisa de atenção", rotulo: "Formulário precisa de atenção", n: 2, limite: 0, max: 4 }
+  var respostas = [
+    "Revisei todas as referências e acrescentei a ficha de autoria na segunda página.",
+    "Reescrevi o resumo deixando claro que o público são residentes e citei o capítulo da dissertação."
   ];
 
-  var hoje = new Date();
-  function fmt(d) { return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
-  function diasAtras(n) { var d = new Date(hoje); d.setDate(d.getDate() - n); return d; }
+  var FASES = {
+    preanalise: { aba: "preanalise", rotulo: "Em pré-análise", nome: "Pré-análise (Coordenação)", limite: 5, critico: 15 },
+    orientador: { aba: "orientador", rotulo: "Avaliação do orientador", nome: "Avaliação do orientador", limite: 7, critico: 21 },
+    reavaliacao: { aba: "orientador", rotulo: "Reavaliação do ajuste", nome: "Reavaliação do ajuste", limite: 7, critico: 21 },
+    ajuste: { aba: "ajuste", rotulo: "Aguardando ajuste", nome: "Aguardando ajuste do aluno", limite: 0 },
+    cadastro: { aba: "cadastro", rotulo: "Em cadastro", nome: "Em cadastro no EduCAPES", limite: 0 },
+    aprovados: { aba: "aprovados", rotulo: "Aprovado", nome: "Aprovado", limite: 0 },
+    rejeitados: { aba: "rejeitados", rotulo: "Rejeitado", nome: "Rejeitado", limite: 0 },
+    arquivados: { aba: "arquivados", rotulo: "Arquivado", nome: "Arquivado", limite: 0 }
+  };
+  var ABAS = [
+    ["preanalise", "Pré-análise (Coordenação)"], ["orientador", "Com o orientador"], ["ajuste", "Aguardando ajuste do aluno"],
+    ["cadastro", "Em cadastro no EduCAPES"], ["aprovados", "Aprovados"], ["rejeitados", "Rejeitados"], ["arquivados", "Arquivados"]
+  ];
+  // quantos cards em cada fase e há quantos dias, no máximo, estão parados
+  var PLANO = [["preanalise", 7, 19], ["orientador", 6, 13], ["reavaliacao", 3, 9], ["ajuste", 4, 12], ["cadastro", 5, 6], ["aprovados", 24, 45], ["rejeitados", 3, 40], ["arquivados", 3, 40]];
 
-  var seq = 900100, detalhes = {};
-  var abas = abasDef.map(function (a) {
-    var cards = [];
-    for (var i = 0; i < a.n; i++) {
-      var id = String(seq++);
-      var dias = Math.floor(rnd() * a.max);
-      if (a.id === "orientador" && i === 0) dias = 15;
+  var seq = 900100, cards = [];
+  PLANO.forEach(function (pl) {
+    for (var i = 0; i < pl[1]; i++) {
       var s1 = pega(sobrenomes), s2 = pega(sobrenomes); while (s2 === s1) s2 = pega(sobrenomes);
       var assunto = pega(assuntos);
-      var envio = dias + 3 + Math.floor(rnd() * 20);
+      var dias = Math.floor(rnd() * pl[2]);
+      if (pl[0] === "preanalise" && i === 0) dias = 17;          // um muito atrasado
+      if (pl[0] === "orientador" && i === 0) dias = 24;
+      var envio = dias + 2 + Math.floor(rnd() * 25);
       var c = {
-        id: id,
-        aluno: pega(nomes) + " " + s1 + " " + s2,
-        produto: pega(temas) + " " + assunto,
-        orientador: pega(orientadores),
-        enviadoEm: fmt(diasAtras(envio)),
-        naFaseDesde: fmt(diasAtras(dias)),
-        diasNaFase: dias,
-        fase: a.id === "orientador" && i % 3 === 2 ? "Reavaliação do ajuste" : a.rotulo,
-        atrasado: a.limite > 0 && dias > a.limite,
-        parecer: a.id === "preanalise",
-        ajustes: a.id === "ajuste" ? [{ rotulo: i % 2 ? "Ajuste pedido pela equipe (NIT/coordenação)" : "Ajuste pedido pelo orientador", texto: pedidosAjuste[i % pedidosAjuste.length] }] : [],
-        linkEduCapes: a.id === "aprovados" ? "https://educapes.capes.gov.br/" : ""
-      };
-      detalhes[id] = {
-        id: id,
-        parecer: c.parecer,
-        ajustes: c.ajustes,
-        campos: [
-          { rotulo: "Nome do(a) aluno(a)", texto: c.aluno, arquivos: [] },
-          { rotulo: "Título do produto", texto: c.produto, arquivos: [] },
-          { rotulo: "Tipo de produto", texto: pega(tipos), arquivos: [] },
-          { rotulo: "Orientador(a)", texto: c.orientador, arquivos: [] },
-          { rotulo: "Público-alvo", texto: pega(["Estudantes de graduação em Medicina", "Residentes multiprofissionais", "Preceptores da atenção básica", "Docentes da área da saúde"]), arquivos: [] },
-          { rotulo: "Resumo", texto: "Produto educacional desenvolvido no mestrado profissional sobre " + assunto + ". Dados fictícios para demonstração.", arquivos: [] },
-          { rotulo: "Data de defesa", texto: fmt(diasAtras(envio + 30)), arquivos: [] },
-          { rotulo: "Arquivo do produto", texto: "", arquivos: [{ nome: "produto-educacional.pdf", url: "#arquivo-ficticio" }] }
-        ]
+        id: String(seq++), fase: pl[0], dias: dias, envio: envio,
+        aluno: pega(nomes) + " " + s1 + " " + s2, produto: pega(temas) + " " + assunto, assunto: assunto,
+        orientador: pega(orientadores), tipo: pega(tipos),
+        voltou: pl[0] === "preanalise" && (i === 2 || i === 4) || pl[0] === "reavaliacao",
+        pedido: pedidos[i % pedidos.length]
       };
       cards.push(c);
     }
-    cards.sort(function (x, y) { return y.diasNaFase - x.diasNaFase; });
-    return { id: a.id, nome: a.nome, total: cards.length, atrasados: cards.filter(function (c) { return c.atrasado; }).length, cards: cards };
   });
 
-  var agora = new Date();
-  var dados = { geradoEmMs: agora.getTime(), geradoEm: fmt(agora) + " " + ("0" + agora.getHours()).slice(-2) + ":" + ("0" + agora.getMinutes()).slice(-2), abas: abas };
+  var logs = [
+    { data: br(diasAtras(1)) + " 10:42:13", usuario: "coordenacao", card: "900031", aluno: "Helena Rolim Teles", produto: "Cartilha de comunicação de más notícias", decisao: "Sim", texto: "", resultado: "OK — card foi para: Avaliação do orientador" },
+    { data: br(diasAtras(2)) + " 16:05:51", usuario: "coordenacao", card: "900027", aluno: "Igor Sampaio Nogueira", produto: "Jogo educativo sobre farmacologia para residentes", decisao: "Ajustar", texto: "O que precisa ser ajustado?: Enviar o termo de cessão assinado.", resultado: "OK — card foi para: Aguardando ajuste do aluno" },
+    { data: br(diasAtras(4)) + " 09:18:02", usuario: "admin", card: "900019", aluno: "Larissa Queiroz Barreto", produto: "Roteiro de OSCE em semiologia do aparelho respiratório", decisao: "Não", texto: "Justificativa: O produto não tem relação com a dissertação defendida.", resultado: "OK — card foi para: Rejeitado" }
+  ];
 
-  var senhaDemo = "demo1234";
+  function cartao(c) {
+    var f = FASES[c.fase], entrada = diasAtras(c.dias), env = diasAtras(c.envio);
+    var r = {
+      id: c.id, aluno: c.aluno, produto: c.produto, orientador: c.orientador,
+      enviadoEm: br(env), enviadoIso: iso(env), naFaseDesde: br(entrada), diasNaFase: c.dias, fase: f.rotulo,
+      atrasado: f.limite > 0 && c.dias > f.limite, critico: !!f.critico && c.dias > f.critico,
+      parecer: c.fase === "preanalise",
+      ajustes: c.fase === "ajuste" ? [{ rotulo: c.id % 2 ? "Ajuste pedido pela equipe (NIT/coordenação)" : "Ajuste pedido pelo orientador", texto: c.pedido }] : [],
+      linkEduCapes: c.fase === "aprovados" ? "https://educapes.capes.gov.br/" : "",
+      retorno: null
+    };
+    if (c.fase === "preanalise" && c.voltou) {
+      var aj = segmentos(c).filter(function (sg) { return sg.k === "ajuste"; })[0];
+      r.retorno = { desde: br(diasAtras(aj ? aj.ini : c.dias + 3)), pedidos: [{ rotulo: "Ajuste pedido pela equipe (NIT/coordenação)", texto: c.pedido }], resposta: respostas[c.id % 2], link: "", temArquivo: true };
+    }
+    return r;
+  }
+
+  function dadosAtuais() {
+    var agora = new Date();
+    var abas = ABAS.map(function (a) {
+      var lista = cards.filter(function (c) { return FASES[c.fase].aba === a[0]; }).map(cartao);
+      lista.sort(function (x, y) { return y.diasNaFase - x.diasNaFase; });
+      return { id: a[0], nome: a[1], total: lista.length,
+        atrasados: lista.filter(function (c) { return c.atrasado; }).length,
+        criticos: lista.filter(function (c) { return c.critico; }).length, cards: lista };
+    });
+    return { geradoEmMs: agora.getTime(), geradoEm: br(agora) + " " + pad(agora.getHours()) + ":" + pad(agora.getMinutes()), abas: abas, admin: true, modoTeste: false };
+  }
+
+  // caminho de cada card até a fase atual; as datas fecham com "dias nesta etapa"
+  function segmentos(c) {
+    var caminho = { preanalise: [], orientador: ["preanalise"], reavaliacao: ["preanalise", "orientador", "ajuste"], ajuste: ["preanalise", "orientador"],
+      cadastro: ["preanalise", "orientador"], aprovados: ["preanalise", "orientador", "cadastro"], rejeitados: ["preanalise"], arquivados: ["preanalise"] }[c.fase] || [];
+    if (c.fase === "preanalise" && c.voltou) caminho = ["preanalise", "ajuste"];
+    var n = caminho.length, livre = c.envio - c.dias, passo = n ? Math.max(1, Math.floor(livre / n)) : 0;
+    return caminho.map(function (k, i) {
+      var ini = c.envio - i * passo, fim = i === n - 1 ? c.dias : ini - passo;
+      return { k: k, ini: ini, fim: fim };
+    });
+  }
+  function linhaDoTempo(c) {
+    var itens = [{ fase: "Formulário enviado pelo aluno", desde: br(diasAtras(c.envio)), ate: br(diasAtras(c.envio)), dias: 0, atual: false, voltas: false }];
+    segmentos(c).forEach(function (sg) {
+      itens.push({ fase: FASES[sg.k].nome, desde: br(diasAtras(sg.ini)), ate: br(diasAtras(sg.fim)), dias: sg.ini - sg.fim, atual: false, voltas: false });
+    });
+    itens.push({ fase: FASES[c.fase].nome, desde: br(diasAtras(c.dias)), ate: "", dias: c.dias, atual: true, voltas: c.fase === "preanalise" && c.voltou });
+    return itens;
+  }
+
+  var CAMPOS_PARECER = [
+    { id: "aprovado_para_seguir", rotulo: "O produto está aprovado para seguir?", tipo: "escolha", longo: false, obrigatorio: true, ajuda: "", opcoes: ["Sim", "Não", "Ajustar"], decisao: true, mostrarSe: "", exibir: true },
+    { id: "justificativa", rotulo: "Justificativa", tipo: "texto", longo: true, obrigatorio: false, ajuda: "Explique o motivo para o aluno.", opcoes: [], decisao: false, mostrarSe: "nao", exibir: true },
+    { id: "ajuste_solicitado_pela_equipe", rotulo: "O que precisa ser ajustado", tipo: "texto", longo: true, obrigatorio: false, ajuda: "O aluno recebe este texto por e-mail.", opcoes: [], decisao: false, mostrarSe: "ajustar", exibir: true },
+    { id: "comentario", rotulo: "Comentário (opcional)", tipo: "texto", longo: true, obrigatorio: false, ajuda: "", opcoes: [], decisao: false, mostrarSe: "", exibir: true }
+  ];
+  function classe(o) { o = String(o || "").trim(); return /^n[ãa]o\b/i.test(o) ? "nao" : /ajust/i.test(o) ? "ajustar" : /^sim\b/i.test(o) ? "sim" : "outro"; }
+  function achar(id) { return cards.filter(function (c) { return c.id === String(id); })[0]; }
+
+  var USUARIO = "demo", SENHA = "demo1234";
   var servidor = {
     entrar: function (login, senha) {
-      if (String(login).trim().toLowerCase() !== "demo" || senha !== senhaDemo) throw new Error("Login ou senha incorretos. Na demonstração, use demo / demo1234.");
-      return { token: "demo-token", login: "demo", trocar: false };
+      if (String(login).trim().toLowerCase() !== USUARIO || senha !== SENHA) throw new Error("Login ou senha incorretos. Na demonstração, use demo / demo1234.");
+      return { token: "demo-token", login: USUARIO, trocar: false, admin: true };
     },
     sair: function () { return true; },
     trocarSenha: function (t, atual, nova) {
-      if (atual !== senhaDemo) throw new Error("A senha atual está incorreta.");
-      if (String(nova).length < 8 || !/[A-Za-z]/.test(nova) || !/\d/.test(nova)) throw new Error("Use pelo menos 8 caracteres, com letras e números.");
-      return true; // na demo nada é salvo
+      if (atual !== SENHA) throw new Error("A senha atual está incorreta.");
+      if (String(nova).length < 8) throw new Error("A nova senha precisa ter pelo menos 8 caracteres.");
+      if (nova === atual) throw new Error("A nova senha precisa ser diferente da atual.");
+      if (!/[A-Za-z]/.test(nova) || !/\d/.test(nova)) throw new Error("Use letras e números na nova senha.");
+      return true; // na demonstração nada é salvo
     },
-    obterDados: function () { return dados; },
-    obterDetalhe: function (t, id) { return detalhes[id]; },
-    obterLinkParecer: function () { return { url: "../parecer-demo.html" }; }
+    obterDados: function () { return dadosAtuais(); },
+    obterDetalhe: function (t, id) {
+      var c = achar(id); if (!c) throw new Error("Card inválido.");
+      var r = cartao(c);
+      var campos = [
+        { rotulo: "Nome do(a) aluno(a)", texto: c.aluno, arquivos: [] },
+        { rotulo: "Título do produto", texto: c.produto, arquivos: [] },
+        { rotulo: "Tipo de produto", texto: c.tipo, arquivos: [] },
+        { rotulo: "Orientador(a)", texto: c.orientador, arquivos: [] },
+        { rotulo: "Público-alvo", texto: ["Estudantes de graduação em Medicina", "Residentes multiprofissionais", "Preceptores da atenção básica", "Docentes da área da saúde"][c.id % 4], arquivos: [] },
+        { rotulo: "Resumo", texto: "Produto educacional desenvolvido no mestrado profissional sobre " + c.assunto + ". Dados fictícios para demonstração.", arquivos: [] },
+        { rotulo: "Arquivo do produto", texto: "", arquivos: [{ nome: "produto-educacional.pdf", url: "#arquivo-ficticio" }] }
+      ];
+      var ret = r.retorno ? Object.assign({}, r.retorno, { arquivos: [{ nome: "produto-corrigido.pdf", url: "#arquivo-ficticio" }] }) : null;
+      return { id: c.id, campos: campos, linhaTempo: linhaDoTempo(c), parecer: r.parecer, ajustes: r.ajustes, retorno: ret };
+    },
+    obterLinkParecer: function () { return { url: "" }; },
+    obterFormParecer: function (t, id) {
+      var c = achar(id);
+      if (!c || c.fase !== "preanalise") return { disponivel: false, motivo: "Este produto não está mais na pré-análise. Clique em Atualizar." };
+      return { disponivel: true, campos: CAMPOS_PARECER, modoTeste: false };
+    },
+    registrarParecer: function (t, id, resp) {
+      var c = achar(id);
+      if (!c || c.fase !== "preanalise") throw new Error("Este produto não está mais na pré-análise. Clique em Atualizar.");
+      var dec = String(resp.aprovado_para_seguir || "");
+      if (["Sim", "Não", "Ajustar"].indexOf(dec) < 0) throw new Error("Escolha uma das opções do parecer.");
+      var k = classe(dec), textos = [];
+      CAMPOS_PARECER.forEach(function (f) {
+        if (f.decisao || (f.mostrarSe && f.mostrarSe !== k)) return;
+        var v = String(resp[f.id] || "").trim();
+        if (f.mostrarSe && v.length < 10) throw new Error('Explique um pouco mais em "' + f.rotulo + '" (mínimo 10 caracteres).');
+        if (v) textos.push(f.rotulo + ": " + v);
+      });
+      var destino = k === "sim" ? "orientador" : k === "nao" ? "rejeitados" : "ajuste";
+      if (k === "ajustar") c.pedido = String(resp.ajuste_solicitado_pela_equipe || "").trim();
+      c.fase = destino; c.dias = 0; c.voltou = false;
+      var agora = new Date(), quando = br(agora) + " " + pad(agora.getHours()) + ":" + pad(agora.getMinutes());
+      logs.unshift({ data: quando + ":" + pad(agora.getSeconds()), usuario: USUARIO, card: c.id, aluno: c.aluno, produto: c.produto, decisao: dec,
+        texto: textos.join("\n"), resultado: "OK — card foi para: " + FASES[destino].nome });
+      return { ok: true, teste: false, decisao: dec, por: USUARIO, quando: quando, faseDepois: FASES[destino].nome };
+    },
+    obterLog: function () { return { linhas: logs, total: logs.length, url: "" }; }
   };
 
   function chamada(ok, falha) {
@@ -263,9 +548,9 @@
       api[nome] = function () {
         var args = arguments;
         setTimeout(function () {
-          try { var r = servidor[nome].apply(null, args); if (ok) ok(r); }
+          try { var r = servidor[nome].apply(null, args); if (ok) ok(JSON.parse(JSON.stringify(r))); }
           catch (e) { if (falha) falha(e); }
-        }, nome === "obterDados" ? 450 : 250);
+        }, nome === "obterDados" ? 450 : nome === "registrarParecer" ? 900 : 250);
       };
     });
     return api;
@@ -275,85 +560,342 @@
   document.addEventListener("DOMContentLoaded", function () {
     var aviso = document.createElement("div");
     aviso.style.cssText = "background:#2b2f3a;color:#f1f1f1;text-align:center;padding:6px 16px;font-size:12.5px";
-    aviso.innerHTML = "<b style='color:#ffd27a'>Modo demonstração</b> · dados fictícios · login <b>demo</b> / senha <b>demo1234</b>";
+    aviso.innerHTML = "<b style='color:#ffd27a'>Modo demonstração</b> · dados fictícios, nada é salvo · login <b>demo</b> / senha <b>demo1234</b>";
     document.body.insertBefore(aviso, document.body.firstChild);
   });
 })();
 </script>
 
 <script>
-var CHAVE = null, forcarTroca = false;
-try{CHAVE=sessionStorage.getItem('painel_token')}catch(e){}
-var dados = null, abaAtual = "preanalise";
+var CHAVE = null, forcarTroca = false, LOGIN = "";
+try{CHAVE=sessionStorage.getItem('painel_token');LOGIN=sessionStorage.getItem('painel_login')||""}catch(e){}
+var dados = null, abaAtual = "preanalise", logDados = null, logErro = "";
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function plural(n,s,p){return n===1?s:p}
+function classe(o){o=String(o||"").trim();return /^n[ãa]o\b/i.test(o)?"nao":/ajust/i.test(o)?"ajustar":/^sim\b/i.test(o)?"sim":"outro"}
+// Busca: ignora maiúsculas e um "#" no início (ex.: "#1447265615" acha o card 1447265615).
+function termoBusca(){return document.getElementById("q").value.trim().toLowerCase().replace(/^#\s*/,"")}
+function seguro(u){return /^https:\/\//i.test(String(u||""))}
+
+// ---- v3.3: exibição, filtros, ordenação e calendário (só na tela; nada muda no Pipefy)
+var MODO="grade", ORDEM="parado", F_ORI="", F_ALU="", F_DIA="", CAL=false, MES_CAL=null;
+try{MODO=localStorage.getItem("painel_modo")==="lista"?"lista":"grade";ORDEM=localStorage.getItem("painel_ordem")||"parado";CAL=localStorage.getItem("painel_cal")==="1"}catch(e){}
+function guardar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function pad2(n){return(n<10?"0":"")+n}
+function hojeIso(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
+function isoBr(i){return i?i.slice(8,10)+"/"+i.slice(5,7)+"/"+i.slice(0,4):""}
+function filtrar(cards,ignorarDia){
+  var q=termoBusca();
+  return cards.filter(function(c){
+    if(q&&(c.produto+" "+c.aluno+" "+c.orientador+" "+c.id).toLowerCase().indexOf(q)<0) return false;
+    if(F_ORI&&c.orientador!==F_ORI) return false;
+    if(F_ALU&&c.aluno!==F_ALU) return false;
+    if(F_DIA&&!ignorarDia&&c.enviadoIso!==F_DIA) return false;
+    return true;
+  });
+}
+function filtrosAtivos(){return !!(termoBusca()||F_ORI||F_ALU||F_DIA)}
+var ORDENS={
+  parado:function(a,b){return b.diasNaFase-a.diasNaFase},
+  recente:function(a,b){return a.diasNaFase-b.diasNaFase},
+  envioNovo:function(a,b){return String(b.enviadoIso||"").localeCompare(String(a.enviadoIso||""))},
+  envioAntigo:function(a,b){return String(a.enviadoIso||"").localeCompare(String(b.enviadoIso||""))}
+};
+function ordenar(l){var f=ORDENS[ORDEM]||ORDENS.parado;return l.slice().sort(function(a,b){return f(a,b)||b.diasNaFase-a.diasNaFase})}
+function preencherFiltros(){
+  var oris={},alus={};
+  dados.abas.forEach(function(a){a.cards.forEach(function(c){if(c.orientador&&c.orientador!=="—")oris[c.orientador]=1;if(c.aluno)alus[c.aluno]=1})});
+  function opts(id,obj,atual){
+    var ks=Object.keys(obj).sort(function(a,b){return a.localeCompare(b,"pt",{sensitivity:"base"})});
+    if(atual&&!obj[atual]) ks.unshift(atual);
+    var el=document.getElementById(id);
+    el.innerHTML='<option value="">Todos</option>'+ks.map(function(k){return '<option value="'+esc(k)+'"'+(k===atual?' selected':'')+'>'+esc(k)+'</option>'}).join("");
+    el.className=atual?"on":"";
+  }
+  opts("fOri",oris,F_ORI); opts("fAlu",alus,F_ALU);
+  var o=document.getElementById("ord"); o.value=ORDEM; o.className=ORDEM!=="parado"?"on":"";
+  document.querySelectorAll("#seg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===MODO?"true":"false")});
+  document.getElementById("bcal").setAttribute("aria-pressed",CAL?"true":"false");
+}
+function chipsAtivos(){
+  var c=[], q=termoBusca();
+  if(q) c.push(["q","Busca: “"+q+"”"]);
+  if(F_ORI) c.push(["ori","Orientador(a): "+F_ORI]);
+  if(F_ALU) c.push(["alu","Aluno(a): "+F_ALU]);
+  if(F_DIA) c.push(["dia","Enviados em "+isoBr(F_DIA)]);
+  return c.map(function(x){return '<button type="button" class="fchip" data-limpa="'+x[0]+'" title="Remover este filtro">'+esc(x[1])+'<span aria-hidden="true">×</span></button>'}).join("")+
+    (c.length>1?'<button type="button" class="lnk" data-limpa="tudo">Limpar tudo</button>':'');
+}
+function limparFiltro(k){
+  if(k==="q"||k==="tudo") document.getElementById("q").value="";
+  if(k==="ori"||k==="tudo") F_ORI="";
+  if(k==="alu"||k==="tudo") F_ALU="";
+  if(k==="dia"||k==="tudo") F_DIA="";
+  desenhar();
+}
+function desenharCal(aba){
+  var el=document.getElementById("cal"), ativo=CAL&&abaAtual!=="log";
+  document.getElementById("corpo").className="corpo"+(ativo?" comcal":"");
+  el.hidden=!ativo; if(!ativo) return;
+  var cont={}; filtrar(aba.cards,true).forEach(function(c){if(c.enviadoIso)cont[c.enviadoIso]=(cont[c.enviadoIso]||0)+1});
+  if(!MES_CAL){var ref=F_DIA||Object.keys(cont).sort().pop()||hojeIso();MES_CAL=ref.slice(0,7)}
+  var y=+MES_CAL.slice(0,4), m=+MES_CAL.slice(5,7), ini=new Date(y,m-1,1).getDay(), nd=new Date(y,m,0).getDate(), hoje=hojeIso();
+  var max=1,total=0,d,iso;
+  for(d=1;d<=nd;d++){iso=MES_CAL+"-"+pad2(d);if(cont[iso]){max=Math.max(max,cont[iso]);total+=cont[iso]}}
+  var h='<div class="ch"><button type="button" class="nav" data-m="-1" aria-label="Mês anterior">‹</button><b>'+MESES[m-1]+' '+y+'</b><button type="button" class="nav" data-m="1" aria-label="Próximo mês">›</button></div><div class="cg">'+
+    ["D","S","T","Q","Q","S","S"].map(function(w){return '<span class="wd" aria-hidden="true">'+w+'</span>'}).join("");
+  for(d=0;d<ini;d++) h+='<span></span>';
+  for(d=1;d<=nd;d++){
+    iso=MES_CAL+"-"+pad2(d); var n=cont[iso]||0, nivel=Math.min(n,3);   // 1, 2 ou 3+ envios no dia
+    h+='<button type="button" class="dia'+(nivel?' n'+nivel:'')+(iso===F_DIA?' sel':'')+(iso===hoje?' hoje':'')+'" data-dia="'+iso+'"'+(n?'':' disabled')+
+      ' aria-label="'+d+' de '+MESES[m-1]+': '+n+' '+plural(n,'produto','produtos')+'"'+(iso===F_DIA?' aria-pressed="true"':'')+'>'+d+(n?'<i>'+n+'</i>':'')+'</button>';
+  }
+  h+='</div><p class="cl">'+(total?'<b>'+total+'</b> '+plural(total,'produto enviado','produtos enviados')+' em '+MESES[m-1]+' nesta aba.':'Nenhum produto desta aba foi enviado em '+MESES[m-1]+'.')+
+    (F_DIA?' <button type="button" class="lnk" data-limpa="dia">Ver todos os dias</button>':(total?' Toque num dia para ver só os enviados nele.':''))+'</p>';
+  el.innerHTML=h;
+}
+// ---- v3.4: etapas agrupadas, resumo do topo e aviso de dados velhos
+var GRUPOS=[{t:"Sua etapa",k:"sua",ids:["preanalise"]},{t:"Em andamento",k:"and",ids:["orientador","ajuste","cadastro"]},{t:"Concluídos",k:"fim",ids:["aprovados","rejeitados","arquivados"]}];
+function desenharEtapas(filtrando){
+  var usados={}; GRUPOS.forEach(function(g){g.ids.forEach(function(i){usados[i]=1})});
+  var extras=dados.abas.filter(function(a){return !usados[a.id]}).map(function(a){return a.id});
+  var h="";
+  GRUPOS.forEach(function(g){
+    var ids=g.k==="and"?g.ids.concat(extras):g.ids;
+    var abas=ids.map(function(i){return dados.abas.filter(function(a){return a.id===i})[0]}).filter(Boolean);
+    if(!abas.length) return;
+    h+='<div class="eg"><span class="egt">'+g.t+'</span><div class="egl">'+abas.map(function(a){
+      var lst=filtrando?filtrar(a.cards):a.cards, n=lst.length, on=a.id===abaAtual;
+      var atr=filtrando?lst.filter(function(c){return c.atrasado}).length:a.atrasados;
+      var cri=filtrando?lst.filter(function(c){return c.critico}).length:(a.criticos||0);
+      return '<button type="button" class="etapa g-'+g.k+(on?' on':'')+'" data-aba="'+esc(a.id)+'"'+(on?' aria-current="page"':'')+(filtrando?' title="'+n+' de '+a.total+' com os filtros atuais"':'')+'>'+
+        '<span class="dot" aria-hidden="true"></span><span class="en">'+esc(a.nome)+
+        (atr?'<small class="'+(cri?'cr':'')+'">'+atr+' '+plural(atr,'atrasado','atrasados')+(cri?' · '+cri+' '+plural(cri,'muito atrasado','muito atrasados'):'')+'</small>':'')+
+        '</span><span class="ec" aria-label="'+n+' '+plural(n,'produto','produtos')+'">'+n+'</span></button>';
+    }).join("")+'</div></div>';
+  });
+  if(dados.admin){
+    var on=abaAtual==="log";
+    h+='<div class="eg"><span class="egt">Administração</span><div class="egl"><button type="button" class="etapa adm'+(on?' on':'')+'" data-aba="log"'+(on?' aria-current="page"':'')+'><span class="en">🔒 Log de pareceres</span></button></div></div>';
+  }
+  document.getElementById("tabs").innerHTML=h;
+}
+function desenharAvisos(){
+  var r=document.getElementById("resumo"), pre=dados.abas.filter(function(a){return a.id==="preanalise"})[0];
+  if(!pre||abaAtual==="log"){r.hidden=true}
+  else{
+    var ret=pre.cards.filter(function(c){return c.retorno}).length, atr=pre.atrasados, cri=pre.criticos||0, partes=[];
+    partes.push('<b>'+pre.total+'</b> '+plural(pre.total,'produto aguarda','produtos aguardam')+' o parecer da coordenação');
+    if(ret) partes.push('<b>'+ret+'</b> '+plural(ret,'voltou','voltaram')+' do ajuste');
+    if(atr) partes.push('<b>'+atr+'</b> '+plural(atr,'atrasado','atrasados')+(cri?' (<b>'+cri+'</b> '+plural(cri,'muito atrasado','muito atrasados')+')':''));
+    r.innerHTML='<span aria-hidden="true">📋</span><span class="rt">'+(pre.total?partes.join(' · '):'Nenhum produto aguardando o parecer da coordenação. Tudo em dia!')+'</span>'+
+      (abaAtual!=="preanalise"&&pre.total?'<button type="button" class="lnk" data-aba="preanalise">Ver agora</button>':'');
+    r.hidden=false;
+  }
+  atualizarIdade();
+}
+function atualizarIdade(){
+  if(!dados) return;
+  var min=Math.max(0,Math.floor((Date.now()-Number(dados.geradoEmMs||Date.now()))/60000));
+  var rel=min<1?"agora há pouco":min<60?"há "+min+" min":"há "+Math.floor(min/60)+" h";
+  document.getElementById("upd").textContent="Atualizado em "+dados.geradoEm+" ("+rel+")";
+  var v=document.getElementById("velho");
+  if(min>=120){v.innerHTML='⚠ Estes dados foram lidos do Pipefy '+rel+' e podem estar desatualizados. <button type="button" class="lnk" id="vatual">Atualizar agora</button>';v.hidden=false}
+  else v.hidden=true;
+}
+
+function linha(c,multi){
+  var d=c.diasNaFase;
+  return '<article class="row'+(c.atrasado?' late':'')+(c.critico?' crit':'')+'" data-id="'+esc(c.id)+'" tabindex="0">'+
+    '<div class="r-main"><p class="r-prod">'+esc(c.produto)+'</p><p class="r-sub">'+esc(c.aluno)+' · '+esc(c.orientador)+'</p></div>'+
+    '<div class="r-tags">'+(multi?'<span class="chip">'+esc(c.fase)+'</span>':'')+(c.retorno?'<span class="tagrv">↩ Voltou do ajuste</span>':'')+(c.atrasado?'<span class="badge'+(c.critico?'':' am')+'" title="'+(c.critico?'Parado muito além do prazo desta etapa':'Passou do prazo desta etapa')+'">'+(c.critico?'Muito atrasado':'Atrasado')+'</span>':'')+'</div>'+
+    '<div class="r-col r-env"><span>Enviado em</span>'+esc(c.enviadoEm)+'</div>'+
+    '<div class="r-col r-dias"><span>Nesta etapa</span><b>'+(d===0?'hoje':d+' '+plural(d,'dia','dias'))+'</b></div>'+
+    '<span class="r-id">#'+esc(c.id)+'</span></article>';
+}
+
+// ---- contexto de segurança: IP (consultado no navegador), ID do aparelho e navegador
+var IP_PUBLICO="";
+var ipPronto=(function(){
+  try{
+    var ctl=window.AbortController?new AbortController():null;
+    var t=setTimeout(function(){if(ctl)ctl.abort()},3000);
+    return fetch("https://api.ipify.org?format=json",ctl?{signal:ctl.signal}:{})
+      .then(function(r){return r.json()}).then(function(j){clearTimeout(t);IP_PUBLICO=String(j&&j.ip||"").slice(0,45);return IP_PUBLICO})
+      .catch(function(){clearTimeout(t);return ""});
+  }catch(e){return {then:function(f){f("")}}}
+})();
+function aparelhoId(){
+  var id="";
+  try{id=localStorage.getItem("painel_aparelho")||""}catch(e){}
+  if(!/^[a-z0-9]{16}$/.test(id)){
+    var b=new Uint8Array(8);
+    try{crypto.getRandomValues(b)}catch(e){for(var i=0;i<8;i++)b[i]=Math.floor(Math.random()*256)}
+    id=Array.prototype.map.call(b,function(x){return("0"+x.toString(16)).slice(-2)}).join("");
+    try{localStorage.setItem("painel_aparelho",id)}catch(e){}
+  }
+  return id;
+}
+function navegador(){
+  var u=navigator.userAgent||"";
+  var b=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/Chrome\//.test(u)?"Chrome":/Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"Outro";
+  var v=(u.match(/(?:Edg|OPR|Chrome|Firefox|Version)\/(\d+)/)||[])[1]||"";
+  var so=/Windows/.test(u)?"Windows":/Android/.test(u)?"Android":/iPhone|iPad/.test(u)?"iOS":/Mac OS X/.test(u)?"macOS":/Linux/.test(u)?"Linux":"Outro";
+  return b+(v?" "+v:"")+" · "+so+(/Mobi/.test(u)?" · celular":"");
+}
+function ctx(){return{ip:IP_PUBLICO,aparelho:aparelhoId(),nav:navegador()}}
+
+// ---- v3.5: tamanho da letra (fica guardado neste navegador)
+var ZOOMS=[1,1.15,1.3], ZI=0;
+try{ZI=Math.max(0,ZOOMS.indexOf(Number(localStorage.getItem("painel_zoom")||1)))}catch(e){}
+function aplicarZoom(){
+  var z=ZOOMS[ZI], r=document.documentElement; r.style.zoom=z; r.style.setProperty("--z",z);
+  var m=document.getElementById("fmenos"), p=document.getElementById("fmais");
+  m.disabled=ZI===0; p.disabled=ZI===ZOOMS.length-1;
+}
+function mudarZoom(d){ZI=Math.min(ZOOMS.length-1,Math.max(0,ZI+d));guardar("painel_zoom",String(ZOOMS[ZI]));aplicarZoom()}
+// ---- v3.5: boas-vindas no primeiro acesso (por login, neste navegador)
+var TOUR_VER="1", tourMostrado=false;
+function tourVisto(){try{return localStorage.getItem("painel_tour_"+LOGIN)===TOUR_VER}catch(e){return tourMostrado}}
+function abrirTour(){tourMostrado=true;document.getElementById("ovt").className="ov on";setTimeout(function(){document.getElementById("tok").focus()},50)}
+function fecharTour(){if(document.getElementById("ovt").className!=="ov on")return;document.getElementById("ovt").className="ov";guardar("painel_tour_"+LOGIN,TOUR_VER)}
+// ---- v3.5: rascunho do parecer (guardado por 7 dias neste navegador; apagado ao sair ou ao registrar)
+function rascChave(id){return "painel_rasc_"+LOGIN+"_"+id}
+function lerRasc(id){
+  try{var r=JSON.parse(localStorage.getItem(rascChave(id))||"null");if(r&&r.v&&Date.now()-r.t<7*864e5)return r;localStorage.removeItem(rascChave(id))}catch(e){}
+  return null;
+}
+function salvarRasc(id){
+  try{
+    var form=document.getElementById("pf"); if(!form||!id||!LOGIN||abertoId!==id) return;
+    var v={}, tem=false;
+    form.querySelectorAll("input[type=radio]:checked").forEach(function(i){v[i.getAttribute("data-id")]=i.value;tem=true});
+    form.querySelectorAll("textarea[data-id],input.in[data-id]").forEach(function(i){if(i.value.trim()){v[i.getAttribute("data-id")]=i.value;tem=true}});
+    if(tem) localStorage.setItem(rascChave(id),JSON.stringify({t:Date.now(),v:v})); else localStorage.removeItem(rascChave(id));
+  }catch(e){}
+}
+function apagarRasc(id){try{localStorage.removeItem(rascChave(id))}catch(e){}}
+function apagarTodosRasc(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("painel_rasc_")===0)localStorage.removeItem(k)})}catch(e){}}
 
 function carregar(forcar){
   var b=document.getElementById("refresh"); b.disabled=true;
+  if(abaAtual==="log"){logDados=null;logErro=""}
   google.script.run
-    .withSuccessHandler(function(d){dados=d;b.disabled=false;desenhar();})
+    .withSuccessHandler(function(d){dados=d;b.disabled=false;if(!d.admin&&abaAtual==="log")abaAtual="preanalise";desenhar();
+      if(!forcarTroca&&!tourVisto()&&!tourMostrado) abrirTour();})
     .withFailureHandler(function(e){b.disabled=false;if(sessaoExpirou(e))return;document.getElementById("content").innerHTML='<div class="err">Não foi possível carregar agora. Tente de novo em alguns minutos.</div>';})
     .obterDados(CHAVE,!!forcar);
 }
 
 function desenhar(){
   if(!dados) return;
-  document.getElementById("upd").textContent="Atualizado em "+dados.geradoEm;
-  var tabs=document.getElementById("tabs"); tabs.innerHTML="";
-  dados.abas.forEach(function(a){
-    var t=document.createElement("button"); t.type="button"; t.className="tab"; t.setAttribute("role","tab");
-    t.setAttribute("aria-selected",a.id===abaAtual?"true":"false");
-    t.innerHTML=esc(a.nome)+' <span class="n">'+a.total+'</span>'+(a.atrasados?' <span class="late" title="Parados além do prazo">'+a.atrasados+' atrasado'+(a.atrasados>1?'s':'')+'</span>':'');
-    t.onclick=function(){abaAtual=a.id;desenhar();};
-    tabs.appendChild(t);
-  });
+  var filtrando=filtrosAtivos();
+  desenharEtapas(filtrando);
+  desenharAvisos();
+  var naLog=abaAtual==="log"&&dados.admin;
+  document.getElementById("filtros").hidden=naLog; document.getElementById("seg").hidden=naLog; document.getElementById("bcal").hidden=naLog;
+  preencherFiltros();
+  if(naLog){
+    document.getElementById("cal").hidden=true; document.getElementById("corpo").className="corpo";
+    var at=document.getElementById("ativos"); at.innerHTML='<span class="hint" id="hint" aria-live="polite"></span>';
+    desenharLog(); return;
+  }
   var aba=dados.abas.filter(function(a){return a.id===abaAtual})[0]||dados.abas[0];
-  var q=document.getElementById("q").value.trim().toLowerCase();
-  var lista=aba.cards.filter(function(c){return !q||(c.produto+" "+c.aluno+" "+c.orientador).toLowerCase().indexOf(q)>-1});
-  document.getElementById("hint").textContent=lista.length+" "+plural(lista.length,"produto","produtos")+(q?plural(lista.length," encontrado"," encontrados"):" nesta etapa");
+  abaAtual=aba.id;
+  var lista=ordenar(filtrar(aba.cards));
+  var hint=lista.length+" "+plural(lista.length,"produto","produtos")+(filtrando?" de "+aba.cards.length:" nesta etapa");
+  document.getElementById("ativos").innerHTML=chipsAtivos()+'<span class="hint" id="hint" aria-live="polite">'+esc(hint)+'</span>';
   var el=document.getElementById("content");
-  if(!lista.length){el.innerHTML='<div class="empty">'+(q?'Nada encontrado para essa busca.':'Nenhum produto nesta etapa.')+'</div>';return;}
-  el.innerHTML='<div class="grid">'+lista.map(cartao).join("")+'</div>';
+  if(!lista.length){
+    el.innerHTML='<div class="empty">'+(filtrando?'Nada encontrado com esses filtros.<br><button type="button" class="lnk" data-limpa="tudo">Limpar filtros</button>':'Nenhum produto nesta etapa.')+'</div>';
+  } else if(MODO==="lista"){
+    var multi=aba.cards.some(function(c){return c.fase!==aba.cards[0].fase});
+    el.innerHTML='<div class="lista">'+lista.map(function(c){return linha(c,multi)}).join("")+'</div>';
+  } else {
+    el.innerHTML='<div class="grid">'+lista.map(cartao).join("")+'</div>';
+  }
+  desenharCal(aba);
 }
 
 function cartao(c){
   var mail='https://mail.google.com/mail/#search/'+encodeURIComponent('"'+c.aluno+'"');
   var d=c.diasNaFase;
   var tempo=d===0?'<b>hoje</b> nesta etapa':'<b>'+d+'</b> '+plural(d,'dia','dias')+' nesta etapa';
-  return '<article class="card'+(c.atrasado?' late':'')+'" data-id="'+esc(c.id)+'" tabindex="0">'+
-    '<div class="top"><span class="chip">'+esc(c.fase)+'</span>'+(c.atrasado?'<span class="badge">Atrasado</span>':'')+'</div>'+
+  return '<article class="card'+(c.atrasado?' late':'')+(c.critico?' crit':'')+'" data-id="'+esc(c.id)+'" tabindex="0">'+
+    '<div class="top"><span class="chip">'+esc(c.fase)+'</span>'+(c.retorno?'<span class="tagrv">↩ Voltou do ajuste</span>':'')+'<span class="idc" title="ID do card no Pipefy">#'+esc(c.id)+'</span>'+(c.atrasado?'<span class="badge'+(c.critico?'':' am')+'" title="'+(c.critico?'Parado muito além do prazo desta etapa':'Passou do prazo desta etapa')+'">'+(c.critico?'Muito atrasado':'Atrasado')+'</span>':'')+'</div>'+
     '<p class="prod">'+esc(c.produto)+'</p>'+
     '<dl><dt>Aluno(a)</dt><dd>'+esc(c.aluno)+'</dd><dt>Orientador(a)</dt><dd>'+esc(c.orientador)+'</dd>'+
     '<dt>Enviado em</dt><dd>'+esc(c.enviadoEm)+'</dd></dl>'+
     (c.ajustes&&c.ajustes.length?c.ajustes.map(function(a){return '<div class="aj"><b>'+esc(a.rotulo)+'</b><div>'+esc(a.texto)+'</div></div>'}).join(""):"")+
+    (c.retorno?'<div class="rv"><b>Voltou do ajuste em '+esc(c.retorno.desde)+' · confira as correções</b>'+
+      (c.retorno.pedidos||[]).map(function(p){return '<p><em>Pedido:</em> '+esc(p.texto)+'</p>'}).join("")+
+      '<p><em>Aluno informou:</em> '+(c.retorno.resposta?esc(c.retorno.resposta):'(não descreveu o ajuste)')+'</p></div>':'')+
     '<div class="days">'+tempo+' <span class="chip">desde '+esc(c.naFaseDesde)+'</span></div>'+
-    '<div class="actions"><span class="more">Ver formulário completo ›</span><a class="btn" href="'+mail+'" rel="noopener">Ver e-mail</a>'+
-    (c.linkEduCapes?'<a class="btn ok" href="'+esc(c.linkEduCapes)+'" rel="noopener">Abrir no EduCAPES</a>':'')+'</div>'+
+    '<div class="actions"><span class="more">'+(c.parecer?'Ver e dar parecer ›':'Ver formulário completo ›')+'</span><a class="btn" href="'+mail+'" rel="noopener">Ver e-mail</a>'+
+    (c.linkEduCapes&&seguro(c.linkEduCapes)?'<a class="btn ok" href="'+esc(c.linkEduCapes)+'" rel="noopener">Abrir no EduCAPES ↗</a>':'')+'</div>'+
   '</article>';
 }
 
-var abertoId=null;
+// ---------------------------------------------------------------- log (admin)
+function desenharLog(){
+  var el=document.getElementById("content");
+  if(logErro){el.innerHTML='<div class="err">'+esc(logErro)+'</div>';document.getElementById("hint").textContent="";return}
+  if(!logDados){
+    document.getElementById("hint").textContent="";
+    el.innerHTML='<div class="load"><span class="spin"></span>Carregando o log…</div>';
+    google.script.run
+      .withSuccessHandler(function(r){logDados=r;if(abaAtual==="log")desenharLog()})
+      .withFailureHandler(function(e){if(sessaoExpirou(e))return;logErro=msgErro(e);if(abaAtual==="log")desenharLog()})
+      .obterLog(CHAVE,ctx());
+    return;
+  }
+  var q=termoBusca();
+  var lista=logDados.linhas.filter(function(l){return !q||(l.usuario+" "+l.produto+" "+l.aluno+" "+l.decisao+" "+l.card).toLowerCase().indexOf(q)>-1});
+  document.getElementById("hint").textContent=lista.length+" "+plural(lista.length,"registro","registros")+(q?plural(lista.length," encontrado"," encontrados"):"");
+  var topo='<div class="lgtop"><span>Quem deu cada parecer pelo painel (mais recente primeiro'+(logDados.total>logDados.linhas.length?'; mostrando os últimos '+logDados.linhas.length+' de '+logDados.total:'')+').</span>'+
+    (seguro(logDados.url)?'<a href="'+esc(logDados.url)+'" rel="noopener">Abrir planilha completa</a>':'')+'</div>';
+  if(!lista.length){el.innerHTML=topo+'<div class="empty">'+(q?'Nada encontrado para essa busca.':'Nenhum parecer registrado ainda.')+'</div>';return}
+  el.innerHTML=topo+'<div class="grid">'+lista.map(function(l){
+    var erro=/^ERRO/i.test(l.resultado);
+    return '<article class="card lgi'+(erro?' erro':'')+'">'+
+      '<div class="top"><span class="chip">'+esc(l.data)+'</span><span class="dec d-'+classe(l.decisao)+'">'+esc(l.decisao||"—")+'</span></div>'+
+      '<p class="prod">'+esc(l.produto)+'</p>'+
+      '<dl><dt>Quem deu</dt><dd><b>'+esc(l.usuario)+'</b></dd><dt>Aluno(a)</dt><dd>'+esc(l.aluno)+'</dd>'+
+      '<dt>Card</dt><dd>'+esc(l.card)+'</dd><dt>Resultado</dt><dd'+(erro?' style="color:var(--warn)"':'')+'>'+esc(l.resultado)+'</dd></dl>'+
+      (l.texto?'<div class="aj"><b>Justificativa / ajuste</b><div>'+esc(l.texto)+'</div></div>':'')+
+    '</article>';
+  }).join("")+'</div>';
+}
+
+// ---------------------------------------------------------------- janela do cartão
+var abertoId=null, formParecer=null;
 function achar(id){var r=null;dados.abas.forEach(function(a){a.cards.forEach(function(c){if(c.id===id)r=c})});return r}
-function fechar(){abertoId=null;document.getElementById("ov").className="ov"}
+function fechar(){if(abertoId)salvarRasc(abertoId);abertoId=null;formParecer=null;document.getElementById("ov").className="ov"}
 function abrir(id){
   var c=achar(id); if(!c) return;
-  abertoId=id;
+  abertoId=id; formParecer=null;
   document.getElementById("dt").textContent=c.produto;
-  document.getElementById("ds").textContent=c.aluno+" · orientador(a): "+c.orientador+" · "+c.fase;
+  document.getElementById("ds").textContent=c.aluno+" · orientador(a): "+c.orientador+" · "+c.fase+" · card #"+c.id;
   document.getElementById("dbody").innerHTML='<div class="load"><span class="spin"></span>Carregando o formulário…</div>';
   var foot=document.getElementById("dfoot");
   if(c.parecer){
-    foot.innerHTML='<a class="go" id="go" aria-disabled="true" href="#">Preparando o link do parecer…</a><small>Abre o formulário público do Pipefy para registrar o parecer sobre esta obra.</small>';
+    foot.innerHTML='<button class="go" id="irp" type="button">Dar o parecer sobre a obra ↓</button><small>O parecer é registrado no Pipefy em nome do seu login'+(LOGIN?' (“'+esc(LOGIN)+'”)':'')+'.</small>';
+    document.getElementById("irp").addEventListener("click",function(){
+      var p=document.getElementById("pzw"); if(!p) return;
+      var reduz=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+      p.scrollIntoView({behavior:reduz?"auto":"smooth",block:"start"});
+      var r=p.querySelector("input,textarea"); if(r) setTimeout(function(){r.focus({preventScroll:true})},reduz?0:350);
+    });
     google.script.run
-      .withSuccessHandler(function(r){
-        if(abertoId!==id) return;
-        var g=document.getElementById("go");
-        if(r&&r.url){g.href=r.url;g.target="_blank";g.rel="noopener";g.setAttribute("aria-disabled","false");g.textContent="Clique aqui para dar o parecer sobre a obra"}
-        else{g.textContent="Link do parecer indisponível agora"}
-      })
-      .withFailureHandler(function(e){if(sessaoExpirou(e))return;if(abertoId===id){document.getElementById("go").textContent="Link do parecer indisponível agora"}})
-      .obterLinkParecer(CHAVE,id);
+      .withSuccessHandler(function(r){if(abertoId!==id)return;formParecer=r;montarParecer(c)})
+      .withFailureHandler(function(e){if(sessaoExpirou(e))return;if(abertoId!==id)return;formParecer={disponivel:false,motivo:"Não foi possível carregar o formulário de parecer agora. Tente de novo em instantes."};montarParecer(c)})
+      .obterFormParecer(CHAVE,id);
+  } else if(abaAtual==="aprovados"||c.linkEduCapes){
+    foot.innerHTML=c.linkEduCapes&&seguro(c.linkEduCapes)
+      ? '<a class="go" href="'+esc(c.linkEduCapes)+'" target="_blank" rel="noopener">Abrir o produto no EduCAPES ↗</a><small>Abre a página publicada do produto no EduCAPES.</small>'
+      : '<small style="margin:0">O link do EduCAPES ainda não foi informado neste card.</small>';
   } else {
     foot.innerHTML='<small style="margin:0">Esta etapa não precisa de parecer da coordenação.</small>';
   }
@@ -363,19 +905,152 @@ function abrir(id){
       if(abertoId!==id) return;
       var h=d.campos.map(function(f){
         var v=f.arquivos&&f.arquivos.length
-          ? f.arquivos.map(function(a){return '<a href="'+esc(a.url)+'" rel="noopener">'+esc(a.nome)+'</a>'}).join("<br>")
-          : esc(f.texto).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" rel="noopener">$1</a>');
+          ? f.arquivos.map(function(a){return seguro(a.url)?'<a href="'+esc(a.url)+'" rel="noopener">'+esc(a.nome)+'</a>':esc(a.nome)}).join("<br>")
+          : esc(f.texto).replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" rel="noopener">$1</a>');
         return '<div class="f"><b>'+esc(f.rotulo)+'</b><div>'+v+'</div></div>';
       }).join("");
       var aj=d.ajustes&&d.ajustes.length?'<div class="ajbox"><div class="t">⚠ O que a equipe/orientador pediu para o aluno ajustar</div>'+d.ajustes.map(function(a){return '<div class="it"><b>'+esc(a.rotulo)+'</b><div>'+esc(a.texto)+'</div></div>'}).join("")+'</div>':"";
-      document.getElementById("dbody").innerHTML=(aj+h)||'<div class="empty">Sem dados do formulário.</div>';
+      var rv=d.retorno?'<div class="ajbox rvbox"><div class="t">↩ Este produto voltou do ajuste em '+esc(d.retorno.desde)+'. Confira se o aluno realmente corrigiu o que foi pedido.</div>'+
+        (d.retorno.pedidos||[]).map(function(a){return '<div class="it"><b>'+esc(a.rotulo)+'</b><div>'+esc(a.texto)+'</div></div>'}).join("")+
+        '<div class="it"><b>O que o aluno disse que ajustou</b><div>'+(d.retorno.resposta?esc(d.retorno.resposta):'(não descreveu o ajuste)')+'</div></div>'+
+        (d.retorno.link&&seguro(d.retorno.link)?'<div class="it"><b>Link corrigido</b><div><a href="'+esc(d.retorno.link)+'" rel="noopener">'+esc(d.retorno.link)+'</a></div></div>':'')+
+        (d.retorno.arquivos&&d.retorno.arquivos.length?'<div class="it"><b>Arquivo corrigido</b><div>'+d.retorno.arquivos.map(function(a){return '<a href="'+esc(a.url)+'" rel="noopener">'+esc(a.nome)+'</a>'}).join("<br>")+'</div></div>':'')+
+        '</div>':'';
+      var lt=d.linhaTempo&&d.linhaTempo.length?'<details class="tl" open><summary>🕒 Por onde este produto passou</summary><ol>'+d.linhaTempo.map(function(p){
+          var dt=p.dias<1?'menos de 1 dia':p.dias+' '+plural(p.dias,'dia','dias');
+          return '<li'+(p.atual?' class="at"':'')+'><b>'+esc(p.fase)+'</b><span>'+(p.atual?'Está aqui agora · desde '+esc(p.desde)+' · '+dt:esc(p.desde)+' a '+esc(p.ate)+' · '+dt)+(p.voltas?' · voltou para esta etapa':'')+'</span></li>';
+        }).join("")+'</ol></details>':'';
+      var pz=c.parecer?'<div id="pzw"><div class="load" style="padding:24px"><span class="spin"></span>Preparando o formulário de parecer…</div></div>':'';
+      document.getElementById("dbody").innerHTML=((rv+aj+lt+h)||'<div class="empty">Sem dados do formulário.</div>')+pz;
+      if(c.parecer&&formParecer) montarParecer(c);
     })
-    .withFailureHandler(function(e){if(sessaoExpirou(e))return;if(abertoId===id){document.getElementById("dbody").innerHTML='<div class="err">Não foi possível carregar o formulário agora.</div>'}})
+    .withFailureHandler(function(e){if(sessaoExpirou(e))return;if(abertoId===id){
+      document.getElementById("dbody").innerHTML='<div class="err">Não foi possível carregar o formulário agora.</div>'+(c.parecer?'<div id="pzw"></div>':'');
+      if(c.parecer&&formParecer) montarParecer(c);}})
     .obterDetalhe(CHAVE,id);
 }
+
+function montarParecer(c){
+  var w=document.getElementById("pzw"); if(!w||!formParecer) return;
+  var r=formParecer;
+  if(!r.disponivel){
+    w.innerHTML='<div class="conf">'+esc(r.motivo)+'</div>';
+    var b=document.getElementById("irp"); if(b) b.disabled=true;
+    return;
+  }
+  var h='<form class="pz" id="pf" novalidate><h3>Seu parecer</h3><p class="sub">As mesmas perguntas do formulário do Pipefy. Ao confirmar, o card segue o fluxo normal.</p>'+
+    (r.modoTeste?'<div class="teste">Modo de teste: o parecer vai só para o log; nada é gravado no Pipefy.</div>':'')+
+    (c.retorno?'<div class="teste">↩ Este produto voltou do ajuste. Antes de aprovar, confira no quadro do topo se as correções pedidas foram feitas.</div>':'');
+  r.campos.forEach(function(f,i){
+    var abre='<div class="pc" data-se="'+esc(f.mostrarSe)+'"'+(f.mostrarSe?' hidden':'')+'>';
+    var ast=(f.decisao||f.obrigatorio||f.mostrarSe)?' *':'';
+    if(f.tipo==="escolha"){
+      h+=abre+'<fieldset><legend>'+esc(f.rotulo)+ast+'</legend>'+(f.ajuda?'<p class="help">'+esc(f.ajuda)+'</p>':'')+
+        '<div class="opts">'+f.opcoes.map(function(o){
+          return '<label class="opt o-'+classe(o)+'"><input type="radio" name="pf'+i+'" data-id="'+esc(f.id)+'"'+(f.decisao?' data-dec="1"':'')+' value="'+esc(o)+'"><span>'+esc(o)+'</span></label>';
+        }).join("")+'</div></fieldset></div>';
+    } else {
+      var idc='pfc'+i;
+      h+=abre+'<label for="'+idc+'" style="color:var(--ink);font-size:14.5px">'+esc(f.rotulo)+ast+'</label>'+(f.ajuda?'<p class="help">'+esc(f.ajuda)+'</p>':'')+
+        (f.longo?'<textarea class="in" id="'+idc+'" data-id="'+esc(f.id)+'" maxlength="5000"></textarea>'
+                :'<input class="in" id="'+idc+'" data-id="'+esc(f.id)+'" maxlength="500">')+'</div>';
+    }
+  });
+  h+='<div class="msg" id="pm" role="alert" aria-live="assertive"></div><button class="go" type="submit" id="pb">Registrar parecer</button><div id="pconf"></div></form>';
+  w.innerHTML=h;
+  var form=document.getElementById("pf");
+  form.addEventListener("change",function(e){
+    if(!e.target.getAttribute("data-dec")) return;
+    var k=classe(e.target.value);
+    form.querySelectorAll(".pc[data-se]").forEach(function(p){var se=p.getAttribute("data-se");if(se)p.hidden=(se!==k)});
+    document.getElementById("pconf").innerHTML=""; document.getElementById("pb").style.display="";
+  });
+  form.addEventListener("submit",function(ev){ev.preventDefault();confirmarParecer(c)});
+  var r0=lerRasc(c.id);
+  if(r0){
+    var dec=null;
+    form.querySelectorAll("input[type=radio]").forEach(function(i){if(r0.v[i.getAttribute("data-id")]===i.value){i.checked=true;if(i.getAttribute("data-dec"))dec=i}});
+    form.querySelectorAll("textarea[data-id],input.in[data-id]").forEach(function(i){var x=r0.v[i.getAttribute("data-id")];if(x)i.value=x});
+    if(dec) dec.dispatchEvent(new Event("change",{bubbles:true}));
+    var av=document.createElement("div"); av.className="rasc"; av.setAttribute("role","status");
+    av.innerHTML='✎ Recuperamos o que você tinha começado neste parecer. <button type="button" class="lnk" id="rlimpa">Começar do zero</button>';
+    form.insertBefore(av,form.querySelector(".pc"));
+    document.getElementById("rlimpa").addEventListener("click",function(){apagarRasc(c.id);montarParecer(c)});
+  }
+  var tmr=null;
+  form.addEventListener("input",function(){clearTimeout(tmr);tmr=setTimeout(function(){salvarRasc(c.id)},400)});
+  form.addEventListener("change",function(){salvarRasc(c.id)});
+}
+
+function coletar(){
+  var form=document.getElementById("pf"), resp={}, dec="", faltou="";
+  form.querySelectorAll(".pc").forEach(function(p){
+    if(p.hidden) return;
+    var radios=p.querySelectorAll("input[type=radio]");
+    if(radios.length){
+      var m=p.querySelector("input[type=radio]:checked");
+      if(m){resp[m.getAttribute("data-id")]=m.value; if(m.getAttribute("data-dec")) dec=m.value}
+      return;
+    }
+    var t=p.querySelector("[data-id]"); var v=t.value.trim();
+    var exig=p.getAttribute("data-se")||/\*$/.test(p.querySelector("label").textContent);
+    if(exig&&!faltou&&v.length<(p.getAttribute("data-se")?10:1)){faltou=p.querySelector("label").textContent.replace(/\s*\*$/,"");t.focus()}
+    resp[t.getAttribute("data-id")]=v;
+  });
+  return {resp:resp,dec:dec,faltou:faltou};
+}
+
+function confirmarParecer(c){
+  var m=document.getElementById("pm"); m.className="msg"; m.textContent="";
+  var r=coletar();
+  if(!r.dec){m.textContent="Escolha uma das opções do parecer.";return}
+  if(r.faltou){m.textContent='Preencha "'+r.faltou+'" (explique em pelo menos 10 caracteres).';return}
+  document.getElementById("pb").style.display="none";
+  var k=classe(r.dec);
+  document.getElementById("pconf").innerHTML='<div class="conf" role="region" aria-label="Confirmação"><p><b>Confira antes de enviar:</b> você vai registrar <span class="dec d-'+k+'">'+esc(r.dec)+'</span> para “'+esc(c.produto)+'”.</p>'+
+    '<p style="color:var(--muted);font-size:13px">O Pipefy segue o fluxo como se o formulário público tivesse sido enviado'+(k==="sim"?'':' e o(a) aluno(a) pode receber e-mail')+'. Pelo painel não dá para desfazer.</p>'+
+    '<div class="row2"><button type="button" class="sec" id="pv">Voltar e revisar</button><button type="button" class="go" id="pok">Confirmar e registrar</button></div></div>';
+  document.getElementById("pv").addEventListener("click",function(){document.getElementById("pconf").innerHTML="";document.getElementById("pb").style.display=""});
+  document.getElementById("pok").addEventListener("click",function(){enviarParecer(c,r)});
+  document.getElementById("pok").focus();
+}
+
+function enviarParecer(c,r){
+  var id=c.id, ok=document.getElementById("pok"), pv=document.getElementById("pv"), m=document.getElementById("pm");
+  ok.disabled=true; pv.disabled=true; ok.innerHTML='<span class="spin"></span>Registrando…';
+  document.querySelectorAll("#pf input,#pf textarea").forEach(function(i){i.disabled=true});
+  google.script.run
+    .withSuccessHandler(function(res){
+      var txt=res.teste
+        ? 'Modo de teste: o parecer <b>'+esc(res.decisao)+'</b> foi só para o log (nada mudou no Pipefy).'
+        : 'Parecer <b>'+esc(res.decisao)+'</b> registrado por <b>'+esc(res.por)+'</b> em '+esc(res.quando)+'. '+
+          (res.faseDepois?'O card foi para “'+esc(res.faseDepois)+'”.':'O Pipefy está processando; o card deve sair da pré-análise em instantes.');
+      if(abertoId===id){
+        apagarRasc(id);
+        document.getElementById("pzw").innerHTML='<div class="okbox" role="status">✓ '+txt+'</div>';
+        var b=document.getElementById("irp"); if(b){b.disabled=true;b.textContent="Parecer registrado"}
+      }
+      if(!res.teste) carregar(true);
+    })
+    .withFailureHandler(function(e){
+      if(sessaoExpirou(e))return;
+      if(abertoId!==id)return;
+      ok.disabled=false; pv.disabled=false; ok.textContent="Confirmar e registrar";
+      document.querySelectorAll("#pf input,#pf textarea").forEach(function(i){i.disabled=false});
+      m.className="msg"; m.textContent=msgErro(e);
+    })
+    .registrarParecer(CHAVE,id,r.resp,ctx());
+}
+
 document.getElementById("dx").addEventListener("click",fechar);
 document.getElementById("ov").addEventListener("click",function(e){if(e.target.id==="ov")fechar()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){fecharTour();fechar();fecharTroca()}});
+document.getElementById("tok").addEventListener("click",fecharTour);
+document.getElementById("ovt").addEventListener("click",function(e){if(e.target.id==="ovt")fecharTour()});
+document.getElementById("bajuda").addEventListener("click",abrirTour);
+document.getElementById("fmenos").addEventListener("click",function(){mudarZoom(-1)});
+document.getElementById("fmais").addEventListener("click",function(){mudarZoom(1)});
+aplicarZoom();
 document.getElementById("content").addEventListener("click",function(e){
   if(e.target.closest("a")) return;
   var a=e.target.closest("article[data-id]"); if(a) abrir(a.getAttribute("data-id"));
@@ -384,6 +1059,26 @@ document.getElementById("content").addEventListener("keydown",function(e){
   if(e.key!=="Enter") return; var a=e.target.closest&&e.target.closest("article[data-id]"); if(a&&e.target===a) abrir(a.getAttribute("data-id"));
 });
 document.getElementById("q").addEventListener("input",desenhar);
+document.getElementById("fOri").addEventListener("change",function(e){F_ORI=e.target.value;MES_CAL=null;desenhar()});
+document.getElementById("fAlu").addEventListener("change",function(e){F_ALU=e.target.value;MES_CAL=null;desenhar()});
+document.getElementById("ord").addEventListener("change",function(e){ORDEM=e.target.value;guardar("painel_ordem",ORDEM);desenhar()});
+document.getElementById("seg").addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(!b)return;MODO=b.getAttribute("data-v");guardar("painel_modo",MODO);desenhar()});
+document.getElementById("bcal").addEventListener("click",function(){CAL=!CAL;guardar("painel_cal",CAL?"1":"0");desenhar()});
+document.getElementById("cal").addEventListener("click",function(e){
+  var nv=e.target.closest("[data-m]");
+  if(nv){var y=+MES_CAL.slice(0,4),m=+MES_CAL.slice(5,7)+Number(nv.getAttribute("data-m"));if(m<1){m=12;y--}if(m>12){m=1;y++}MES_CAL=y+"-"+pad2(m);desenhar();return}
+  var dd=e.target.closest("button[data-dia]"); if(dd&&!dd.disabled){var v=dd.getAttribute("data-dia");F_DIA=F_DIA===v?"":v;desenhar()}
+});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-limpa]");if(b){e.preventDefault();limparFiltro(b.getAttribute("data-limpa"))}});
+document.addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest("#vatual")){carregar(true);return}
+  var b=e.target.closest("[data-aba]"); if(!b||!dados) return;
+  var id=b.getAttribute("data-aba");
+  if(id==="log"){abaAtual="log";logDados=null;logErro=""}else{abaAtual=id;if(!F_DIA)MES_CAL=null}
+  desenhar();
+});
+setInterval(atualizarIdade,60*1000);
 document.getElementById("refresh").addEventListener("click",function(){carregar(true)});
 function msgErro(e){var m=(e&&e.message)||String(e||"");return m.replace(/^Error:\s*/,"")||"Não foi possível concluir agora."}
 function sessaoExpirou(e){
@@ -392,7 +1087,7 @@ function sessaoExpirou(e){
   if(/Sessão expirada/.test(m)){mostrarLogin("Sua sessão expirou. Entre novamente.");return true}
   return false}
 function mostrarLogin(aviso){
-  try{sessionStorage.removeItem('painel_token')}catch(e){} CHAVE=null; dados=null; fechar();
+  try{sessionStorage.removeItem('painel_token');sessionStorage.removeItem('painel_login')}catch(e){} fechar(); CHAVE=null; dados=null; logDados=null; LOGIN="";
   document.getElementById("ovs").className="ov"; document.getElementById("app").style.display="none";
   document.getElementById("login").style.display="flex";
   var m=document.getElementById("lm"); m.className="msg"; m.textContent=aviso||"";
@@ -400,6 +1095,7 @@ function mostrarLogin(aviso){
   setTimeout(function(){document.getElementById("lu").focus()},50);
 }
 function mostrarApp(login){
+  LOGIN=login||"";
   document.getElementById("login").style.display="none"; document.getElementById("app").style.display="block";
   document.getElementById("quem").textContent=login?("Olá, "+login):"";
   carregar(false);
@@ -407,13 +1103,14 @@ function mostrarApp(login){
 document.getElementById("lf").addEventListener("submit",function(ev){
   ev.preventDefault(); var b=document.getElementById("lb"),m=document.getElementById("lm");
   b.disabled=true; b.innerHTML='<span class="spin"></span>Entrando…'; m.className="msg"; m.textContent="";
-  google.script.run
+  var lu=document.getElementById("lu").value, ls=document.getElementById("ls").value;
+  ipPronto.then(function(){ google.script.run
     .withSuccessHandler(function(r){
       CHAVE=r.token; try{sessionStorage.setItem('painel_token',r.token);sessionStorage.setItem('painel_login',r.login)}catch(e){}
       mostrarApp(r.login); if(r.trocar){abrirTroca(true)}
     })
     .withFailureHandler(function(e){b.disabled=false;b.textContent="Entrar";m.textContent=msgErro(e)})
-    .entrar(document.getElementById("lu").value,document.getElementById("ls").value);
+    .entrar(lu,ls,ctx()); });
 });
 function abrirTroca(obrigatoria){
   forcarTroca=!!obrigatoria;
@@ -436,14 +1133,14 @@ document.getElementById("sf").addEventListener("submit",function(ev){
   google.script.run
     .withSuccessHandler(function(){b.disabled=false;b.textContent="Salvar nova senha";forcarTroca=false;m.className="msg okm";m.textContent="Senha alterada com sucesso.";carregar(false);setTimeout(function(){document.getElementById("ovs").className="ov"},900)})
     .withFailureHandler(function(e){b.disabled=false;b.textContent="Salvar nova senha";if(sessaoExpirou(e))return;m.className="msg";m.textContent=msgErro(e)})
-    .trocarSenha(CHAVE,a,n);
+    .trocarSenha(CHAVE,a,n,ctx());
 });
 document.getElementById("ssair").addEventListener("click",function(){document.getElementById("bsair").click()});
 document.getElementById("bsair").addEventListener("click",function(){
-  var t=CHAVE; mostrarLogin(""); if(t){google.script.run.sair(t)}
+  var t=CHAVE,c=ctx(); fechar(); apagarTodosRasc(); fecharTour(); tourMostrado=false; mostrarLogin(""); if(t){google.script.run.sair(t,c)}
 });
-if(CHAVE){var lg="";try{lg=sessionStorage.getItem('painel_login')||""}catch(e){} mostrarApp(lg)}else{mostrarLogin("")}
-setInterval(function(){if(CHAVE)carregar(false)},10*60*1000);
+if(CHAVE){mostrarApp(LOGIN)}else{mostrarLogin("")}
+setInterval(function(){if(CHAVE&&abaAtual!=="log")carregar(false)},10*60*1000);
 </script>
 </body>
 </html>
