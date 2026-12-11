@@ -9,11 +9,11 @@
 ![Testes](https://github.com/jjlosmak/painel-acompanhamento-pipefy/actions/workflows/testes.yml/badge.svg)
 
 ### ▶️ [Abrir a demonstração](https://jjlosmak.github.io/painel-acompanhamento-pipefy/)
-<sub>Login <b>demo</b> e senha <b>demo1234</b>. Dados fictícios: dá para dar parecer, ver o card mudar de etapa e conferir o log, mas nada é salvo.</sub>
+<sub>Abre direto, sem login: troque o perfil (coordenação, orientador e outros) na barra do topo. Dados fictícios: dá para dar parecer e ver o card mudar de etapa, mas nada é salvo.</sub>
 
 > 🚀 **Status:** pronto e funcionando com dados reais. Já lê **mais de 50 cards** do pipe em produção, com etapas, prazos, ajustes e parecer funcionando. Está em fase de apresentação à coordenação antes de entrar em uso.
 
-![Etapa da coordenação, com resumo no topo, filtros e cartões atrasados destacados](docs/preanalise.png)
+![Etapa de pré-análise da coordenação, com contadores por etapa no menu e cartões dos produtos](docs/preanalise.png)
 
 ---
 
@@ -34,12 +34,10 @@ Só que **a coordenação não usa o Pipefy**:
 
 | | |
 |---|---|
-| ![Detalhe do produto que voltou do ajuste, com a linha do tempo](docs/detalhe.png) | ![Confirmação antes de registrar o parecer](docs/confirmar.png) |
+| ![Detalhe do produto, com etapa, datas e histórico](docs/detalhe.png) | ![Confirmação antes de registrar o parecer](docs/confirmar.png) |
 | **Tudo sobre o produto num clique**, já sem CPF e sem e-mail. Se ele **voltou do ajuste**, o topo mostra o que foi pedido e o que o aluno disse que corrigiu. A **linha do tempo** mostra por onde ele passou e quanto tempo ficou em cada etapa. | **Parecer dentro do painel**: Sim, Não ou Ajustar, com justificativa obrigatória quando é Não ou Ajustar. Antes de enviar, uma tela de confirmação explica o que vai acontecer, porque pelo painel não dá para desfazer. |
-| ![Parecer registrado e card movido de etapa](docs/parecer-registrado.png) | ![Log de pareceres, só para o administrador](docs/log.png) |
-| O script grava os campos no card e **o Pipefy segue o fluxo normal**, com as mesmas automações do formulário. O painel espera o card mudar de etapa e avisa para onde ele foi. | **Log de pareceres** (só para o administrador): quem deu cada parecer, quando, a decisão, a justificativa e o resultado. |
-| ![Modo lista com calendário de envios](docs/lista-calendario.png) | ![Versão mobile no tema escuro](docs/mobile-escuro.png) |
-| **Grade ou lista**, filtros por orientador e aluno, quatro ordenações e um **calendário** que mostra quantos produtos chegaram em cada dia. | **Funciona no celular**, respeita o **tema escuro** e tem botão para **aumentar a letra**. |
+| ![Visão geral no tema escuro](docs/visao-geral-escuro.png) | |
+| **Visão geral** com o que está em andamento, o que espera parecer e o que merece atenção, aqui no **tema escuro**. O painel também funciona no celular. | O script grava os campos no card e **o Pipefy segue o fluxo normal**, com as mesmas automações do formulário. Cada parecer fica num **log**, só para o administrador. |
 
 E mais alguns detalhes pensados para quem não é da área de tecnologia:
 
